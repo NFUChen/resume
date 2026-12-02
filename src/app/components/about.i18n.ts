@@ -4,7 +4,7 @@ const en = {
   badge: 'AVAILABLE FOR INFRASTRUCTURE & SRE ROLES',
   availability: 'Open to Taipei (Hybrid)',
   summaryHeading: 'Professional Summary',
-  summary: 'Cloud Infrastructure Engineer with 4+ years of experience building and automating production infrastructure across AWS, Azure, Oracle Cloud, and Kubernetes environments. Supports AI infrastructure at Trend Micro through vLLM model-serving delivery, Helm-based CI/CD, and Prometheus observability for inference services. Brings hands-on Infrastructure-as-Code, deployment automation, cloud networking, and production reliability experience to AI/ML infrastructure operations.',
+  summary: 'Cloud Infrastructure Engineer with 4+ years of experience building and operating production environments on AWS, Azure, OCI, and Kubernetes. Hands-on with Zero Trust Network Access (ZTNA) and VPN networking internals, as well as deploying and monitoring AI inference services, Infrastructure as Code, and CI/CD.',
   focusHeading: 'Focus Areas',
   focusAreas: [
     'Production Kubernetes infrastructure and Helm-based application delivery',
@@ -12,7 +12,7 @@ const en = {
     'Multi-cloud operations across AWS, Microsoft Azure, and Oracle Cloud Infrastructure',
     'AI model-serving infrastructure with vLLM',
     'Prometheus observability, alerting, and production incident response',
-    'Cloud networking, WireGuard VPN, and regional reliability engineering',
+    'Zero Trust Network Access (ZTNA), cloud networking, and WireGuard VPN, with PoP failure detection and multi-AZ rollouts',
     'Open-source framework development through the PySpring project'
   ]
 };
