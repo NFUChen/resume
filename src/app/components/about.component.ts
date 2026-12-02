@@ -1,5 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, computed } from '@angular/core';
+import { RESUME } from '../data/resume.data';
+import { injectLocalized } from '../i18n/inject-localized';
 import { CursorSpotlightDirective } from './cursor-spotlight.directive';
+import { ABOUT_MESSAGES } from './about.i18n';
 
 @Component({
   selector: 'app-about',
@@ -8,32 +11,19 @@ import { CursorSpotlightDirective } from './cursor-spotlight.directive';
   template: `
     <section class="about-hero px-4 pt-20 pb-14 text-center" appCursorSpotlight>
       <span class="rise-in inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-extrabold tracking-widest">
-        AVAILABLE FOR INFRASTRUCTURE &amp; SRE ROLES
+        {{ t().badge }}
       </span>
-      <h1 class="about-name rise-in stagger-1 text-5xl md:text-6xl font-black mt-6 mb-3">William Chen</h1>
-      <p class="rise-in stagger-2 text-xl md:text-2xl font-semibold mb-3">Infrastructure / Site Reliability Engineer</p>
-      <p class="rise-in stagger-3 text-base-content/65 mb-6">Kubernetes · Terraform · AI Infrastructure</p>
+      <h1 class="about-name rise-in stagger-1 text-5xl md:text-6xl font-black mt-6 mb-3">{{ profile().name }}</h1>
+      <p class="rise-in stagger-2 text-xl md:text-2xl font-semibold mb-3">{{ profile().headline }}</p>
+      <p class="rise-in stagger-3 text-base-content/65 mb-6">{{ focusLine() }}</p>
       <div class="rise-in stagger-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-base-content/75">
-        <span class="inline-flex items-center gap-1.5">
-          <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-          Chiayi County, Taiwan
-        </span>
-        <span class="inline-flex items-center gap-1.5">
-          <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 22V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v18M6 22h12M10 9h1M13 9h1M10 13h1M13 13h1M10 17h1M13 17h1" />
-          </svg>
-          Open to Taipei (Hybrid)
-        </span>
-        <a class="link link-primary inline-flex items-center gap-1.5" href="https://linkedin.com/in/william-chen-3258a6199" target="_blank" rel="noopener noreferrer">
+        <a class="link link-primary inline-flex items-center gap-1.5" [href]="profile().linkedin" target="_blank" rel="noopener noreferrer">
           <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1-1" />
           </svg>
           LinkedIn
         </a>
-        <a class="link link-primary inline-flex items-center gap-1.5" href="https://github.com/NFUChen" target="_blank" rel="noopener noreferrer">
+        <a class="link link-primary inline-flex items-center gap-1.5" [href]="profile().github" target="_blank" rel="noopener noreferrer">
           <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4a5 5 0 0 0-.1-3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.7-4-2" />
           </svg>
@@ -47,20 +37,16 @@ import { CursorSpotlightDirective } from './cursor-spotlight.directive';
         <div class="card-body">
           <div class="flex flex-col gap-8">
             <div>
-              <h3 class="section-heading text-2xl font-bold mb-4">Professional Summary</h3>
+              <h3 class="section-heading text-2xl font-bold mb-4">{{ t().summaryHeading }}</h3>
               <p class="leading-relaxed text-base-content/80">
-                Cloud Infrastructure Engineer with 4+ years of experience building and automating production infrastructure across AWS, Azure, Oracle Cloud, and Kubernetes environments. Supports AI infrastructure at Trend Micro through Ray/vLLM model-serving delivery, Helm-based CI/CD, and Prometheus observability for inference services. Brings hands-on Infrastructure-as-Code, deployment automation, cloud networking, and production reliability experience to AI/ML infrastructure operations.
+                {{ t().summary }}
               </p>
 
-              <h3 class="section-heading text-2xl font-bold mb-4 mt-8">Focus Areas</h3>
+              <h3 class="section-heading text-2xl font-bold mb-4 mt-8">{{ t().focusHeading }}</h3>
               <ul class="focus-list grid sm:grid-cols-2 gap-3">
-                <li class="focus-item">Production Kubernetes infrastructure and Helm-based application delivery</li>
-                <li class="focus-item">Infrastructure as Code and deployment automation with Terraform and Ansible</li>
-                <li class="focus-item">Multi-cloud operations across AWS, Microsoft Azure, and Oracle Cloud Infrastructure</li>
-                <li class="focus-item">AI model-serving infrastructure with Ray and vLLM</li>
-                <li class="focus-item">Prometheus observability, alerting, and production incident response</li>
-                <li class="focus-item">Cloud networking, WireGuard VPN, and regional reliability engineering</li>
-                <li class="focus-item">Open-source framework development through the PySpring project</li>
+                @for (area of t().focusAreas; track area) {
+                  <li class="focus-item">{{ area }}</li>
+                }
               </ul>
             </div>
           </div>
@@ -210,4 +196,9 @@ import { CursorSpotlightDirective } from './cursor-spotlight.directive';
     }
   `]
 })
-export class AboutComponent {} 
+export class AboutComponent {
+  protected readonly t = injectLocalized(ABOUT_MESSAGES);
+  protected readonly resume = injectLocalized(RESUME);
+  protected readonly profile = computed(() => this.resume().profile);
+  protected readonly focusLine = computed(() => this.profile().focus.join(' · '));
+}

@@ -1,19 +1,19 @@
 <section class="projects-page py-16 px-4" appCursorSpotlight>
   <div class="max-w-6xl mx-auto">
     <header class="projects-header text-center mb-12">
-      <span class="section-kicker">BUILD · AUTOMATE · OPERATE</span>
-      <h2 class="text-4xl font-black mt-3">Infrastructure Projects</h2>
-      <p class="max-w-2xl mx-auto mt-4 text-base-content/65">Production-minded systems built around cloud infrastructure, automation, networking, and developer experience.</p>
+      <span class="section-kicker">{{ t().kicker }}</span>
+      <h2 class="text-4xl font-black mt-3">{{ t().title }}</h2>
+      <p class="max-w-2xl mx-auto mt-4 text-base-content/65">{{ t().intro }}</p>
     </header>
     
     <div class="project-carousel">
-      <button type="button" class="carousel-control btn btn-circle btn-primary" (click)="showPreviousProject()" aria-label="Previous project">
+      <button type="button" class="carousel-control btn btn-circle btn-primary" (click)="showPreviousProject()" [attr.aria-label]="t().previousLabel">
         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="m15 18-6-6 6-6" />
         </svg>
       </button>
 
-      @if (activeProject; as project) {
+      @if (activeProject(); as project) {
         <article class="project-card card bg-base-100 shadow-xl rise-in hover-lift">
           <div class="project-accent" aria-hidden="true"></div>
           @if (project.imageUrl) {
@@ -38,14 +38,14 @@
             
             @if (project.architecture) {
               <div class="architecture-note mt-4">
-                <h4 class="section-label mb-1">Architecture</h4>
+                <h4 class="section-label mb-1">{{ t().architecture }}</h4>
                 <p class="text-sm text-base-content/75">{{ project.architecture }}</p>
               </div>
             }
             
             @if (project.features && project.features.length > 0) {
               <div class="mt-4">
-                <h4 class="section-label mb-2">Highlights</h4>
+                <h4 class="section-label mb-2">{{ t().highlights }}</h4>
                 <ul class="text-sm text-base-content/80 space-y-1">
                   @for (feature of project.features.slice(0, isProjectExpanded(project.id) ? project.features.length : 3); track feature) {
                     <li class="feature-item flex items-start">
@@ -59,9 +59,9 @@
                         (click)="toggleProjectExpansion(project.id)"
                         class="text-primary text-xs hover:text-primary-focus cursor-pointer underline">
                         @if (isProjectExpanded(project.id)) {
-                          Show less
+                          {{ t().showLess }}
                         } @else {
-                          Show {{ project.features.length - 3 }} more...
+                          {{ t().showMore(project.features.length - 3) }}
                         }
                       </button>
                     </li>
@@ -92,7 +92,7 @@
                     <rect x="8.5" y="14" width="7" height="7" rx="1" />
                     <path d="M6.5 10v2h11v-2M12 12v2" />
                   </svg>
-                  {{ isArchitectureExpanded(project.id) ? 'Hide architecture' : 'View architecture' }}
+                  {{ isArchitectureExpanded(project.id) ? t().hideArchitecture : t().viewArchitecture }}
                 </button>
               }
               @if (project.projectLink) {
@@ -101,7 +101,7 @@
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
                     <path d="M14 2v6h6M8 13h8M8 17h6" />
                   </svg>
-                  {{ project.buttonText || 'View details' }}
+                  {{ project.buttonText || t().viewDetails }}
                 </a>
               }
               @if (project.githubUrl) {
@@ -112,7 +112,7 @@
               }
               @if (project.liveUrl) {
                 <a [href]="project.liveUrl" target="_blank" class="btn btn-outline btn-sm whitespace-nowrap shrink-0">
-                  Live Demo
+                  {{ t().liveDemo }}
                 </a>
               }
             </div>
@@ -120,7 +120,7 @@
         </article>
       }
 
-      <button type="button" class="carousel-control btn btn-circle btn-primary" (click)="showNextProject()" aria-label="Next project">
+      <button type="button" class="carousel-control btn btn-circle btn-primary" (click)="showNextProject()" [attr.aria-label]="t().nextLabel">
         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="m9 18 6-6-6-6" />
         </svg>
@@ -128,21 +128,21 @@
     </div>
 
     <div class="project-pagination" aria-live="polite">
-      <span>{{ activeProjectIndex + 1 }} / {{ projects.length }}</span>
+      <span>{{ activeProjectIndex() + 1 }} / {{ projects().length }}</span>
       <div class="project-dots" aria-hidden="true">
-        @for (project of projects; track project.id; let index = $index) {
-          <span class="project-dot" [class.active]="index === activeProjectIndex"></span>
+        @for (project of projects(); track project.id; let index = $index) {
+          <span class="project-dot" [class.active]="index === activeProjectIndex()"></span>
         }
       </div>
     </div>
 
-    @if (activeProject.architectureDiagram && isArchitectureExpanded(activeProject.id)) {
+    @if (activeProject().architectureDiagram && isArchitectureExpanded(activeProject().id)) {
       <div id="architecture-carousel" class="architecture-panel card bg-base-100 shadow-xl mt-10 rise-in">
         <div class="project-accent" aria-hidden="true"></div>
         <div class="card-body">
-          <h3 class="card-title text-xl">{{ activeProject.title }} — Architecture</h3>
-          <p class="text-sm text-base-content/70 mb-4">{{ activeProject.architectureDiagram.summary }}</p>
-          <ng-container *ngComponentOutlet="activeProject.architectureDiagram.component"></ng-container>
+          <h3 class="card-title text-xl">{{ t().architectureTitle(activeProject().title) }}</h3>
+          <p class="text-sm text-base-content/70 mb-4">{{ activeProject().architectureDiagram?.summary }}</p>
+          <ng-container *ngComponentOutlet="activeProject().architectureDiagram?.component ?? null"></ng-container>
         </div>
       </div>
     }

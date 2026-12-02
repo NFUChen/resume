@@ -1,7 +1,10 @@
 import { CommonModule, NgComponentOutlet } from '@angular/common';
-import { Component, Type } from '@angular/core';
+import { Component, Type, computed, signal } from '@angular/core';
 import { CursorSpotlightDirective } from '../components/cursor-spotlight.directive';
-import { PROJECTS, ResumeProject } from '../data/resume.data';
+import { RESUME } from '../data/resume.data';
+import { ResumeProject } from '../data/resume.types';
+import { injectLocalized } from '../i18n/inject-localized';
+import { PROJECTS_MESSAGES } from './projects.i18n';
 import { PySpringArchitectureComponent } from './pyspring-architecture.component';
 import { TalosArchitectureComponent } from './talos-architecture.component';
 import { WireGuardArchitectureComponent } from './wireguard-architecture.component';
@@ -27,23 +30,26 @@ const ARCHITECTURE_COMPONENTS: Record<string, Type<unknown>> = {
   styleUrls: ['./projects.component.css']
 })
 export class ProjectsComponent {
+  protected readonly t = injectLocalized(PROJECTS_MESSAGES);
+  protected readonly resume = injectLocalized(RESUME);
+
   expandedProjects: Set<string> = new Set();
-  activeProjectIndex = 0;
+  readonly activeProjectIndex = signal(0);
   activeArchitectureId: string | null = null;
 
-  projects: Project[] = PROJECTS.map(project => ({
-    ...project,
-    architectureDiagram: project.architectureSummary
-      ? {
-          component: ARCHITECTURE_COMPONENTS[project.id],
-          summary: project.architectureSummary
-        }
-      : undefined
-  }));
+  readonly projects = computed<Project[]>(() =>
+    this.resume().projects.map(project => ({
+      ...project,
+      architectureDiagram: project.architectureSummary
+        ? {
+            component: ARCHITECTURE_COMPONENTS[project.id],
+            summary: project.architectureSummary
+          }
+        : undefined
+    }))
+  );
 
-  get activeProject(): Project {
-    return this.projects[this.activeProjectIndex];
-  }
+  readonly activeProject = computed<Project>(() => this.projects()[this.activeProjectIndex()]);
 
   toggleProjectExpansion(projectId: string): void {
     if (this.expandedProjects.has(projectId)) {
@@ -79,7 +85,8 @@ export class ProjectsComponent {
   }
 
   private changeProject(offset: number): void {
-    this.activeProjectIndex = (this.activeProjectIndex + offset + this.projects.length) % this.projects.length;
+    const count = this.projects().length;
+    this.activeProjectIndex.set((this.activeProjectIndex() + offset + count) % count);
     this.activeArchitectureId = null;
   }
 

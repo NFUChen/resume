@@ -1,0 +1,73 @@
+import { Localized } from '../i18n/language';
+
+const en = {
+  diagramLabel: 'Architecture diagram of the Talos Kubernetes cluster on AWS',
+  internetUsersTitle: 'Internet users',
+  route53Sub: 'wildcard DNS + ACM TLS',
+  applicationLoadBalancerTitle: 'Application Load Balancer',
+  applicationLoadBalancerSub: ':80 redirect to :443',
+  clusterAdminTitle: 'Cluster Admin',
+  networkLoadBalancerTitle: 'Network Load Balancer',
+  kubernetesApiEdge: 'Kubernetes API',
+  vpcRegionLabel: 'AWS Region · VPC · 3 public subnets across 3 availability zones',
+  workerAsgSub1: 'Spot t3.large · 0–5 nodes',
+  workerAsgSub2: 'ephemeral · self-healing',
+  controlPlaneTitle: 'Talos control plane',
+  controlPlaneSub2: 'long-lived · KubeSpan',
+  wireguardGatewayTitle: 'WireGuard gateway',
+  wireguardGatewaySub1: 'EC2 + Elastic IP',
+  wireguardGatewaySub2: 'site-to-site VPN',
+  workerLifecycleTitle: 'WORKER LIFECYCLE',
+  autoscalerAnnotation: 'Autoscaler adjusts desired capacity.',
+  asgReplacesAnnotation: 'ASG replaces interrupted Spot workers.',
+  clusterServicesTitle: 'CLUSTER SERVICES',
+  traefikIngressChip: 'Traefik ingress',
+  peeredNetworksLabel: 'Peered networks',
+  onPremiseNetwork: 'On-premise network',
+  remoteCloudRegion: 'Remote cloud region',
+  encryptedOverlayRouting: 'encrypted overlay routing',
+  rdsSub: 'automated snapshots',
+  efsSub: 'shared storage',
+  sqsSub: 'queues + DLQ',
+  footnoteLine1: 'Provisioned with Terraform',
+  footnoteLine2: 'Talos machine configs',
+  footnoteLine3: 'generated and bootstrapped'
+};
+
+export type TalosArchitectureLabels = typeof en;
+
+const zhTW: TalosArchitectureLabels = {
+  diagramLabel: 'AWS 上 Talos Kubernetes 叢集的架構圖',
+  internetUsersTitle: '網路使用者',
+  route53Sub: '萬用字元 DNS + ACM TLS',
+  applicationLoadBalancerTitle: 'Application Load Balancer',
+  applicationLoadBalancerSub: ':80 轉址至 :443',
+  clusterAdminTitle: '叢集管理員',
+  networkLoadBalancerTitle: 'Network Load Balancer',
+  kubernetesApiEdge: 'Kubernetes API',
+  vpcRegionLabel: 'AWS 區域 · VPC · 橫跨 3 個可用區的 3 個公有子網路',
+  workerAsgSub1: 'Spot t3.large · 0–5 節點',
+  workerAsgSub2: '短暫存在 · 自我修復',
+  controlPlaneTitle: 'Talos 控制平面',
+  controlPlaneSub2: '長期運行 · KubeSpan',
+  wireguardGatewayTitle: 'WireGuard 閘道',
+  wireguardGatewaySub1: 'EC2 + Elastic IP',
+  wireguardGatewaySub2: '站對站 VPN',
+  workerLifecycleTitle: '工作節點生命週期',
+  autoscalerAnnotation: '自動擴縮器調整期望容量。',
+  asgReplacesAnnotation: 'ASG 會替換被中斷的 Spot 工作節點。',
+  clusterServicesTitle: '叢集服務',
+  traefikIngressChip: 'Traefik 入口',
+  peeredNetworksLabel: '對等互連網路',
+  onPremiseNetwork: '地端網路',
+  remoteCloudRegion: '遠端雲端區域',
+  encryptedOverlayRouting: '加密覆蓋網路路由',
+  rdsSub: '自動快照',
+  efsSub: '共用儲存',
+  sqsSub: '佇列 + DLQ',
+  footnoteLine1: '以 Terraform 建置',
+  footnoteLine2: 'Talos 機器設定檔',
+  footnoteLine3: '產生並初始化'
+};
+
+export const TALOS_ARCHITECTURE_LABELS: Localized<TalosArchitectureLabels> = { en, 'zh-TW': zhTW };

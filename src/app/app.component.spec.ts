@@ -1,13 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
+import { provideTestLanguage } from './i18n/testing';
 
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [provideRouter([])]
+      providers: [provideRouter([]), provideTestLanguage()]
     }).compileComponents();
   });
 
@@ -17,10 +18,12 @@ describe('AppComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should expose the portfolio title', () => {
+  it('should render the language toggle in the navigation', () => {
     const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const nav = (fixture.nativeElement as HTMLElement).querySelector('app-nav');
 
-    expect(fixture.componentInstance.title).toBe('William Chen - Portfolio');
+    expect(nav?.querySelector('app-language-toggle')).not.toBeNull();
   });
 
   it('should render the navigation and page outlet', () => {

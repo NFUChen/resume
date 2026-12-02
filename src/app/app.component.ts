@@ -15,6 +15,4 @@ import { ChatBubbleComponent } from './chat/chat-bubble.component';
     <app-chat-bubble></app-chat-bubble>
   `
 })
-export class AppComponent {
-  title = 'William Chen - Portfolio';
-}
+export class AppComponent {}
