@@ -1,8 +1,17 @@
 import { TestBed } from '@angular/core/testing';
-import { EXPERIENCE } from '../data/resume.data';
+import { RESUME } from '../data/resume.data';
+import { LanguageService } from '../i18n/language.service';
+import { expectCompleteTranslation, provideTestLanguage } from '../i18n/testing';
 import { ExperienceComponent } from './experience.component';
+import { EXPERIENCE_MESSAGES } from './experience.i18n';
+
+const EXPERIENCE = RESUME.en.experience;
 
 describe('ExperienceComponent', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideTestLanguage()] });
+  });
+
   function renderedPeriods(element: HTMLElement): string[] {
     return Array.from(element.querySelectorAll('.period-badge')).map(badge => badge.textContent?.trim() ?? '');
   }
@@ -52,5 +61,17 @@ describe('ExperienceComponent', () => {
     fixture.detectChanges();
     expect(sortButton(fixture.nativeElement, 'oldest').getAttribute('aria-pressed')).toBe('true');
     expect(sortButton(fixture.nativeElement, 'newest').getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('renders zh-TW content after setLanguage(zh-TW)', () => {
+    const fixture = TestBed.createComponent(ExperienceComponent);
+    fixture.detectChanges();
+    TestBed.inject(LanguageService).setLanguage('zh-TW');
+    fixture.detectChanges();
+    expect(renderedPeriods(fixture.nativeElement)).toEqual(RESUME['zh-TW'].experience.map(item => item.period));
+  });
+
+  it('has a complete translation table', () => {
+    expectCompleteTranslation(EXPERIENCE_MESSAGES);
   });
 });

@@ -1,4 +1,4 @@
-import { GlossaryTerm } from '../data/resume.data';
+import { GlossaryTerm } from '../data/resume.types';
 
 /**
  * Inline markup supported inside resume copy:

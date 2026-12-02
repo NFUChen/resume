@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { GlossaryTerm } from '../data/resume.data';
+import { GlossaryTerm } from '../data/resume.types';
 import { GlossaryTooltipComponent } from './glossary-tooltip.component';
 import { parseResumeText } from './resume-text';
 
