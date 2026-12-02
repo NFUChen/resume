@@ -1,5 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { RESUME } from '../data/resume.data';
+import { LanguageService } from '../i18n/language.service';
 import { CHAT_CONFIG } from './chat.config';
 import { buildSystemPrompt } from './chat-prompt';
 
@@ -18,6 +19,8 @@ interface ChatCompletionChunk {
 
 @Injectable({ providedIn: 'root' })
 export class ChatService {
+  private readonly languageService = inject(LanguageService);
+
   async *streamReply(messages: ChatMessage[], signal: AbortSignal): AsyncGenerator<string> {
     const response = await fetch(CHAT_CONFIG.endpoint, {
       method: 'POST',
@@ -29,7 +32,7 @@ export class ChatService {
         model: CHAT_CONFIG.model,
         stream: true,
         messages: [
-          { role: 'system', content: buildSystemPrompt(RESUME.en) },
+          { role: 'system', content: buildSystemPrompt(RESUME.en, this.languageService.language()) },
           ...messages.slice(-CHAT_CONFIG.maxHistoryMessages)
         ]
       }),

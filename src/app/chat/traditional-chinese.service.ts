@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Language } from '../i18n/language';
 import type { ConverterFunction } from 'opencc-js/core';
 
 const CHINESE_CHARACTER = /\p{Script=Han}/u;
@@ -8,9 +9,9 @@ export class TraditionalChineseService {
   private converter?: ConverterFunction;
   private loading?: Promise<ConverterFunction>;
 
-  /** Chinese questions are answered in Taiwan Traditional Chinese. */
-  shouldConvertReply(userMessage: string): boolean {
-    return CHINESE_CHARACTER.test(userMessage);
+  /** Replies are Taiwan Traditional Chinese for Chinese questions and on the zh-TW site. */
+  shouldConvertReply(userMessage: string, language: Language): boolean {
+    return language === 'zh-TW' || CHINESE_CHARACTER.test(userMessage);
   }
 
   /**

@@ -1,5 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ChatBubbleComponent } from './chat-bubble.component';
+import { LanguageService } from '../i18n/language.service';
+import { expectCompleteTranslation, provideTestLanguage } from '../i18n/testing';
+import { CHAT_MESSAGES } from './chat-bubble.i18n';
 import { ChatService } from './chat.service';
 
 describe('ChatBubbleComponent', () => {
@@ -13,7 +16,7 @@ describe('ChatBubbleComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [ChatBubbleComponent],
-      providers: [{ provide: ChatService, useValue: { streamReply } }]
+      providers: [provideTestLanguage(), { provide: ChatService, useValue: { streamReply } }]
     });
 
     component = TestBed.createComponent(ChatBubbleComponent).componentInstance;
@@ -102,5 +105,79 @@ describe('ChatBubbleComponent', () => {
     await component.sendMessage();
 
     expect(streamedContents).toEqual(['', 'A', 'AB', 'ABC', 'ABC']);
+  });
+
+  describe('localization', () => {
+    let fixture: ComponentFixture<ChatBubbleComponent>;
+
+    beforeEach(() => {
+      fixture = TestBed.createComponent(ChatBubbleComponent);
+      component = fixture.componentInstance;
+      component.toggle();
+      fixture.detectChanges();
+    });
+
+    const text = () => (fixture.nativeElement as HTMLElement).textContent ?? '';
+
+    it('renders the greeting from the active language', () => {
+      expect(text()).toContain(CHAT_MESSAGES.en.greeting);
+
+      TestBed.inject(LanguageService).setLanguage('zh-TW');
+      fixture.detectChanges();
+
+      expect(text()).toContain(CHAT_MESSAGES['zh-TW'].greeting);
+    });
+
+    it('does not send the greeting in the history', async () => {
+      component.input = 'Question';
+
+      await component.sendMessage();
+
+      const history = streamReply.calls.mostRecent().args[0] as Array<{ content: string }>;
+      expect(history.map(message => message.content)).toEqual(['Question']);
+    });
+
+    it('renders localized error text and logs the technical error', async () => {
+      const error = new Error('boom');
+      streamReply.and.callFake(async function* () {
+        throw error;
+      });
+      const consoleError = spyOn(console, 'error');
+      component.input = 'Question';
+
+      await component.sendMessage();
+      fixture.detectChanges();
+
+      expect(text()).toContain(CHAT_MESSAGES.en.errorMessage);
+      expect(text()).not.toContain('boom');
+      expect(consoleError).toHaveBeenCalledWith('Chat request failed', error);
+    });
+
+    it('renders the empty-reply text from the table and excludes it from later history', async () => {
+      streamReply.and.callFake(async function* () {
+        yield '';
+      });
+      component.input = 'First';
+      await component.sendMessage();
+      fixture.detectChanges();
+
+      expect(text()).toContain(CHAT_MESSAGES.en.emptyReply);
+
+      component.input = 'Second';
+      await component.sendMessage();
+
+      const history = streamReply.calls.mostRecent().args[0] as Array<{ content: string }>;
+      expect(history.map(message => message.content)).toEqual(['First', 'Second']);
+    });
+
+    it('sets the dialog aria-label from the active language', () => {
+      const dialog = (fixture.nativeElement as HTMLElement).querySelector('[role="dialog"]');
+
+      expect(dialog?.getAttribute('aria-label')).toBe(CHAT_MESSAGES.en.dialogLabel);
+    });
+  });
+
+  it('has a complete translation table', () => {
+    expectCompleteTranslation(CHAT_MESSAGES);
   });
 });

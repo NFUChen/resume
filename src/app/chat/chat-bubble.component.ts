@@ -1,5 +1,8 @@
 import { Component, ElementRef, HostListener, OnDestroy, ViewChild, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { LanguageService } from '../i18n/language.service';
+import { injectLocalized } from '../i18n/inject-localized';
+import { CHAT_MESSAGES } from './chat-bubble.i18n';
 import { ChatMessage, ChatService } from './chat.service';
 import { MarkdownPipe } from './markdown.pipe';
 import { TraditionalChineseService } from './traditional-chinese.service';
@@ -14,7 +17,9 @@ import { TraditionalChineseService } from './traditional-chinese.service';
 export class ChatBubbleComponent implements OnDestroy {
   private static readonly STREAM_FRAME_MS = 4;
   private readonly chatService = inject(ChatService);
+  private readonly languageService = inject(LanguageService);
   private readonly traditionalChinese = inject(TraditionalChineseService);
+  protected readonly t = injectLocalized(CHAT_MESSAGES);
   private abortController?: AbortController;
   private closeTimer?: ReturnType<typeof setTimeout>;
   private isComposing = false;
@@ -28,13 +33,8 @@ export class ChatBubbleComponent implements OnDestroy {
   isZen = false;
   isLoading = false;
   input = '';
-  errorMessage = '';
-  messages: ChatMessage[] = [
-    {
-      role: 'assistant',
-      content: "Hi, I'm William's portfolio assistant. Ask me about his infrastructure experience, skills, or projects."
-    }
-  ];
+  hasError = false;
+  messages: ChatMessage[] = [];
 
   toggle(): void {
     if (this.isOpen) {
@@ -106,11 +106,11 @@ export class ChatBubbleComponent implements OnDestroy {
       return;
     }
 
-    this.errorMessage = '';
+    this.hasError = false;
     this.input = '';
     this.messages.push({ role: 'user', content });
     const assistantMessage: ChatMessage = { role: 'assistant', content: '' };
-    const convertToTraditional = this.traditionalChinese.shouldConvertReply(content);
+    const convertToTraditional = this.traditionalChinese.shouldConvertReply(content, this.languageService.language());
     const conversionReady = convertToTraditional
       ? this.traditionalChinese.prepare()
       : Promise.resolve();
@@ -121,7 +121,7 @@ export class ChatBubbleComponent implements OnDestroy {
     this.scrollToBottom();
 
     try {
-      const history = this.messages.slice(0, -1);
+      const history = this.messages.slice(0, -1).filter(message => message.content);
       for await (const chunk of this.chatService.streamReply(history, this.abortController.signal)) {
         await conversionReady;
         for (const character of chunk) {
@@ -133,13 +133,10 @@ export class ChatBubbleComponent implements OnDestroy {
           await this.waitForStreamFrame(this.abortController.signal);
         }
       }
-
-      if (!assistantMessage.content) {
-        assistantMessage.content = 'No response was returned. Please try again.';
-      }
     } catch (error) {
       this.messages.pop();
-      this.errorMessage = error instanceof Error ? error.message : 'Unable to reach the chat service.';
+      console.error('Chat request failed', error);
+      this.hasError = true;
     } finally {
       this.isLoading = false;
       this.abortController = undefined;

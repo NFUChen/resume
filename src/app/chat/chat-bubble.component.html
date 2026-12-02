@@ -7,7 +7,7 @@
       [class.closing]="isClosing"
       role="dialog"
       [attr.aria-modal]="isZen"
-      aria-label="Chat with William's portfolio assistant"
+      [attr.aria-label]="t().dialogLabel"
     >
       <header class="chat-header">
         <div class="assistant-mark" aria-hidden="true">
@@ -18,8 +18,8 @@
           </svg>
         </div>
         <div>
-          <h2>Ask about William</h2>
-          <p>Resume and project assistant</p>
+          <h2>{{ t().header.title }}</h2>
+          <p>{{ t().header.subtitle }}</p>
         </div>
         <div class="chat-actions">
           <button
@@ -27,7 +27,7 @@
             class="btn btn-circle btn-ghost btn-sm zen-toggle"
             (click)="toggleZen()"
             [attr.aria-pressed]="isZen"
-            [attr.aria-label]="isZen ? 'Exit zen mode' : 'Enter zen mode'"
+            [attr.aria-label]="isZen ? t().exitZenLabel : t().enterZenLabel"
           >
             @if (isZen) {
               <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -39,7 +39,7 @@
               </svg>
             }
           </button>
-          <button type="button" class="btn btn-circle btn-ghost btn-sm" (click)="toggle()" aria-label="Close chat">
+          <button type="button" class="btn btn-circle btn-ghost btn-sm" (click)="toggle()" [attr.aria-label]="t().closeLabel">
             <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
@@ -48,17 +48,25 @@
       </header>
 
       <div #messageList class="message-list" aria-live="polite">
+        <div class="chat chat-start">
+          <div class="chat-bubble">
+            <div class="markdown-content" [innerHTML]="t().greeting | markdown"></div>
+          </div>
+        </div>
+
         @for (message of messages; track $index) {
           <div class="chat" [class.chat-end]="message.role === 'user'" [class.chat-start]="message.role === 'assistant'">
             <div class="chat-bubble" [class.chat-bubble-primary]="message.role === 'user'">
               @if (!message.content && isLoading) {
-                <span class="loading loading-dots loading-sm" aria-label="Assistant is responding"></span>
+                <span class="loading loading-dots loading-sm" [attr.aria-label]="t().respondingLabel"></span>
               } @else if (message.role === 'assistant' && isLoading && $last) {
                 <div class="streaming-content">
                   @for (character of message.content; track $index) {
                     <span class="streaming-character">{{ character }}</span>
                   }
                 </div>
+              } @else if (message.role === 'assistant' && !message.content) {
+                {{ t().emptyReply }}
               } @else if (message.role === 'assistant') {
                 <div class="markdown-content" [innerHTML]="message.content | markdown"></div>
               } @else {
@@ -68,9 +76,9 @@
           </div>
         }
 
-        @if (errorMessage) {
+        @if (hasError) {
           <div class="alert alert-error alert-soft text-xs" role="alert">
-            <span>{{ errorMessage }}</span>
+            <span>{{ t().errorMessage }}</span>
           </div>
         }
       </div>
@@ -83,14 +91,14 @@
           name="message"
           rows="1"
           maxlength="5000"
-          placeholder="Ask about experience or projects..."
+          [placeholder]="t().messageInputPlaceholder"
           [disabled]="isLoading"
           (compositionstart)="handleCompositionStart()"
           (compositionend)="handleCompositionEnd()"
           (keydown)="handleKeydown($event)"
-          aria-label="Chat message"
+          [attr.aria-label]="t().messageInputLabel"
         ></textarea>
-        <button type="submit" class="btn btn-primary btn-square" [disabled]="!input.trim() || isLoading" aria-label="Send message">
+        <button type="submit" class="btn btn-primary btn-square" [disabled]="!input.trim() || isLoading" [attr.aria-label]="t().sendLabel">
           @if (isLoading) {
             <span class="loading loading-spinner loading-sm"></span>
           } @else {
@@ -109,7 +117,7 @@
     class="chat-launcher btn btn-primary btn-circle"
     (click)="toggle()"
     [attr.aria-expanded]="isOpen"
-    aria-label="Open portfolio chat"
+    [attr.aria-label]="t().launcherLabel"
   >
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z" />

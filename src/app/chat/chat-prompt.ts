@@ -1,7 +1,13 @@
 import { stripResumeMarkup } from '../components/resume-text';
 import { ResumeContent } from '../data/resume.types';
+import { Language, Localized } from '../i18n/language';
 
-export function buildSystemPrompt(resume: ResumeContent): string {
+const REPLY_LANGUAGE_RULES: Localized<string> = {
+  en: 'Reply in the language used by the visitor.',
+  'zh-TW': 'The visitor is browsing the site in Traditional Chinese (Taiwan). Reply in Traditional Chinese (Taiwan) unless the visitor writes in another language.'
+};
+
+export function buildSystemPrompt(resume: ResumeContent, language: Language): string {
   const skills = resume.coreSkills
     .map(category => `- ${category.title}: ${category.items.join(', ')}`)
     .join('\n');
@@ -67,7 +73,7 @@ Your role:
 - If information is not present, say that it is not specified and suggest contacting William through LinkedIn.
 - If a question is unrelated to William's portfolio, politely redirect to his experience, skills, or projects.
 - Keep answers concise and professional. Use Markdown lists or short sections when that improves readability.
-- Reply in the language used by the visitor.
+- ${REPLY_LANGUAGE_RULES[language]}
 
 PROFILE
 Name: ${resume.profile.name}
