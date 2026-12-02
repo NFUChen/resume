@@ -1,5 +1,4 @@
 import { Localized } from '../i18n/language';
-import { pendingTranslation } from '../i18n/pending-translation';
 
 const en = {
   badge: 'AVAILABLE FOR INFRASTRUCTURE & SRE ROLES',
@@ -19,6 +18,21 @@ const en = {
 };
 
 export type AboutMessages = typeof en;
-const zhTW: AboutMessages = pendingTranslation(en);
+const zhTW: AboutMessages = {
+  badge: '開放基礎架構與 SRE 職缺',
+  availability: '可接受台北（混合辦公）',
+  summaryHeading: '專業摘要',
+  summary: '雲端基礎架構工程師，具備 4 年以上經驗，專長於跨 AWS、Azure、Oracle Cloud 與 Kubernetes 環境建置並自動化正式環境基礎架構。在 Trend Micro 透過 Ray/vLLM 模型服務交付、以 Helm 為基礎的 CI/CD，以及推論服務的 Prometheus 可觀測性，支援 AI 基礎架構。具備基礎架構即程式碼、部署自動化、雲端網路與正式環境可靠性的實務經驗，可應用於 AI/ML 基礎架構維運。',
+  focusHeading: '專長領域',
+  focusAreas: [
+    '以 Kubernetes 與 Helm 交付正式環境的基礎架構與應用程式',
+    '以 Terraform 與 Ansible 實踐基礎架構即程式碼（Infrastructure as Code）與部署自動化',
+    '橫跨 AWS、Microsoft Azure 與 Oracle Cloud Infrastructure 的多雲維運',
+    '以 Ray 與 vLLM 建構 AI 模型服務基礎架構',
+    'Prometheus 可觀測性、告警與正式環境事件應變',
+    '雲端網路、WireGuard VPN 與跨區域可靠性工程',
+    '透過 PySpring 專案開發開源框架'
+  ]
+};
 
 export const ABOUT_MESSAGES: Localized<AboutMessages> = { en, 'zh-TW': zhTW };

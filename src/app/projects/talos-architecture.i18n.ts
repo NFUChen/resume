@@ -1,4 +1,3 @@
-import { pendingTranslation } from '../i18n/pending-translation';
 import { Localized } from '../i18n/language';
 
 const en = {
@@ -37,6 +36,38 @@ const en = {
 
 export type TalosArchitectureLabels = typeof en;
 
-const zhTW: TalosArchitectureLabels = pendingTranslation(en);
+const zhTW: TalosArchitectureLabels = {
+  diagramLabel: 'AWS 上 Talos Kubernetes 叢集的架構圖',
+  internetUsersTitle: '網路使用者',
+  route53Sub: '萬用字元 DNS + ACM TLS',
+  applicationLoadBalancerTitle: '應用程式負載平衡器',
+  applicationLoadBalancerSub: ':80 轉址至 :443',
+  clusterAdminTitle: '叢集管理員',
+  networkLoadBalancerTitle: '網路負載平衡器',
+  kubernetesApiEdge: 'Kubernetes API',
+  vpcRegionLabel: 'AWS 區域 · VPC · 橫跨 3 個可用區的 3 個公有子網路',
+  workerAsgSub1: 'Spot t3.large · 0–5 節點',
+  workerAsgSub2: '短暫存在 · 自我修復',
+  controlPlaneTitle: 'Talos 控制平面',
+  controlPlaneSub2: '長期運行 · KubeSpan',
+  wireguardGatewayTitle: 'WireGuard 閘道',
+  wireguardGatewaySub1: 'EC2 + Elastic IP',
+  wireguardGatewaySub2: '站對站 VPN',
+  workerLifecycleTitle: '工作節點生命週期',
+  autoscalerAnnotation: '自動擴縮器調整期望容量。',
+  asgReplacesAnnotation: 'ASG 會替換被中斷的 Spot 工作節點。',
+  clusterServicesTitle: '叢集服務',
+  traefikIngressChip: 'Traefik 入口',
+  peeredNetworksLabel: '對等互連網路',
+  onPremiseNetwork: '地端網路',
+  remoteCloudRegion: '遠端雲端區域',
+  encryptedOverlayRouting: '加密覆蓋網路路由',
+  rdsSub: '自動快照',
+  efsSub: '共用儲存',
+  sqsSub: '佇列 + DLQ',
+  footnoteLine1: '以 Terraform 建置',
+  footnoteLine2: 'Talos 機器設定檔',
+  footnoteLine3: '產生並初始化'
+};
 
 export const TALOS_ARCHITECTURE_LABELS: Localized<TalosArchitectureLabels> = { en, 'zh-TW': zhTW };

@@ -64,3 +64,36 @@ export function expectCompleteTranslation<T>(table: Localized<T>): void {
     checkLeaf(language, table.en, table[language]);
   }
 }
+
+function collectUntranslated(path: string, english: unknown, translated: unknown, keepEnglish: readonly string[], out: string[]): void {
+  if (Array.isArray(english)) {
+    const items = Array.isArray(translated) ? translated : [];
+    english.forEach((item, index) => collectUntranslated(`${path}[${index}]`, item, items[index], keepEnglish, out));
+    return;
+  }
+  if (typeof english === 'object' && english !== null && !isFunctionLeaf(english)) {
+    const record = (translated ?? {}) as Record<string, unknown>;
+    for (const [key, value] of Object.entries(english)) {
+      collectUntranslated(`${path}.${key}`, value, record[key], keepEnglish, out);
+    }
+    return;
+  }
+  const englishText = leafText(english);
+  if (typeof englishText === 'string' && englishText === leafText(translated) && !keepEnglish.includes(englishText)) {
+    out.push(path);
+  }
+}
+
+/** Paths of zh-TW text leaves that still equal their English leaf and are not in keepEnglish. */
+export function findUntranslated<T>(table: Localized<T>, keepEnglish: readonly string[]): string[] {
+  const out: string[] = [];
+  collectUntranslated('zh-TW', table.en, table['zh-TW'], keepEnglish, out);
+  return out;
+}
+
+/** Fails and names each leaf path when a zh-TW text leaf equals English and its value is not in keepEnglish. */
+export function expectTranslated<T>(table: Localized<T>, keepEnglish: readonly string[]): void {
+  for (const path of findUntranslated(table, keepEnglish)) {
+    fail(`${path} is still English`);
+  }
+}

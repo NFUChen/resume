@@ -1,5 +1,4 @@
 import { Localized } from '../i18n/language';
-import { pendingTranslation } from '../i18n/pending-translation';
 
 const en = {
   kicker: 'TECHNICAL TOOLBOX',
@@ -8,6 +7,10 @@ const en = {
 };
 
 export type SkillsMessages = typeof en;
-const zhTW: SkillsMessages = pendingTranslation(en);
+const zhTW: SkillsMessages = {
+  kicker: '技術工具箱',
+  title: '核心技能',
+  intro: '涵蓋基礎架構自動化、多雲維運、AI 模型服務與可觀測性的日常工具。'
+};
 
 export const SKILLS_MESSAGES: Localized<SkillsMessages> = { en, 'zh-TW': zhTW };

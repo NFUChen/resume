@@ -1,5 +1,4 @@
 import { Localized } from '../i18n/language';
-import { pendingTranslation } from '../i18n/pending-translation';
 
 const en = {
   kicker: 'CAREER JOURNEY',
@@ -11,6 +10,13 @@ const en = {
 };
 
 export type ExperienceMessages = typeof en;
-const zhTW: ExperienceMessages = pendingTranslation(en);
+const zhTW: ExperienceMessages = {
+  kicker: '職涯歷程',
+  title: '工作經歷與學歷',
+  sortGroupLabel: '依日期排序經歷',
+  sortNewest: '由新到舊',
+  sortOldest: '由舊到新',
+  techStackLabel: '技術堆疊'
+};
 
 export const EXPERIENCE_MESSAGES: Localized<ExperienceMessages> = { en, 'zh-TW': zhTW };

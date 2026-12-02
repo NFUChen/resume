@@ -1,5 +1,4 @@
 import { Localized } from '../i18n/language';
-import { pendingTranslation } from '../i18n/pending-translation';
 
 const en = {
   about: 'About',
@@ -9,6 +8,11 @@ const en = {
 };
 
 export type NavMessages = typeof en;
-const zhTW: NavMessages = pendingTranslation(en);
+const zhTW: NavMessages = {
+  about: '關於',
+  experience: '經歷',
+  projects: '專案',
+  skills: '技能'
+};
 
 export const NAV_MESSAGES: Localized<NavMessages> = { en, 'zh-TW': zhTW };

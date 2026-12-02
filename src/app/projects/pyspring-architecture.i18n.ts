@@ -1,4 +1,3 @@
-import { pendingTranslation } from '../i18n/pending-translation';
 import { Localized } from '../i18n/language';
 
 const en = {
@@ -43,6 +42,44 @@ const en = {
 
 export type PySpringArchitectureLabels = typeof en;
 
-const zhTW: PySpringArchitectureLabels = pendingTranslation(en);
+const zhTW: PySpringArchitectureLabels = {
+  diagramLabel: 'PySpring 框架核心的架構圖',
+  applicationCodeTitle: '應用程式碼',
+  bootstrapAppSub: 'app-config · 生命週期',
+  classScannerTitle: '類別掃描器',
+  classScannerSub: 'AST 掃描 · 匯入',
+  applicationRegistryTitle: '應用程式註冊表',
+  applicationRegistrySub: '路由 · 監聽器',
+  bootstrapTitle: '啟動',
+  iocContainerTitle: 'IOC 容器 · 應用程式內容',
+  componentManagerTitle: '元件管理器',
+  componentManagerSub: '單例 · 原型',
+  beanManagerTitle: 'Bean 管理器',
+  beanManagerSub: 'create* 工廠',
+  propertiesManagerTitle: '屬性管理器',
+  propertiesManagerSub: 'JSON · YAML · 環境變數',
+  fieldInjectorTitle: '欄位注入器',
+  fieldInjectorSub: '註解 · 限定詞',
+  iocAnnotationResolve: '抽象型別解析為單一實作，或由明確的限定詞指定。',
+  iocAnnotationLifecycle: '生命週期掛鉤：啟動時 post_construct，關閉時 pre_destroy。',
+  webRuntimeTitle: '網頁執行期',
+  routeMetadataTitle: '路由中繼資料',
+  fastApiRoutersTitle: 'FastAPI 路由器',
+  fastApiRoutersSub: '已綁定的控制器方法',
+  uvicornTitle: 'Uvicorn ASGI 伺服器',
+  uvicornSub: 'HTTP 入口',
+  webAnnotationMiddleware: '依序執行的 Starlette 中介軟體包覆每個請求。',
+  webAnnotationOpenApi: 'FastAPI 依轉送的路由中繼資料產生 OpenAPI 與 Swagger UI。',
+  eventSystemTitle: '事件系統',
+  publisherTitle: '發布者',
+  workerThreadTitle: '工作執行緒',
+  workerThreadSub: '佇列消費者',
+  eventAnnotationSequential: '以 @EventListener 註冊的監聽器依序執行，',
+  eventAnnotationIsolation: '於請求執行緒之外運作，使發布者與處理器互不影響。',
+  scanEdge: '掃描',
+  registerEdge: '註冊',
+  noteLine1: 'Starter 模組可提供元件、Bean、屬性與控制器，',
+  noteLine2: '經由 Python entry point 擴充容器，而不必改動核心'
+};
 
 export const PYSPRING_ARCHITECTURE_LABELS: Localized<PySpringArchitectureLabels> = { en, 'zh-TW': zhTW };

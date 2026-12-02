@@ -31,7 +31,7 @@ describe('LanguageToggleComponent', () => {
 
   it('sets the group aria-label', () => {
     expect(render().root.querySelector('[role="group"]')?.getAttribute('aria-label')).toBe(
-      LANGUAGE_TOGGLE_MESSAGES.en.groupLabel
+      LANGUAGE_TOGGLE_MESSAGES['zh-TW'].groupLabel
     );
   });
 
