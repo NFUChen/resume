@@ -13,7 +13,7 @@
               <svg class="nav-icon size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path [attr.d]="item.iconPath" />
               </svg>
-              {{ item.label }}
+              {{ t()[item.labelKey] }}
             </a>
           </li>
         }
@@ -32,13 +32,14 @@
             <svg class="nav-icon size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path [attr.d]="item.iconPath" />
             </svg>
-            {{ item.label }}
+            {{ t()[item.labelKey] }}
           </a>
         </li>
       }
     </ul>
   </div>
   <div class="navbar-end flex items-center space-x-5">
+    <app-language-toggle></app-language-toggle>
     <app-theme-toggler class="mr-2"></app-theme-toggler>
   </div>
 </div>
