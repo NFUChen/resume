@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { injectLocalized } from '../i18n/inject-localized';
+import { PYSPRING_ARCHITECTURE_LABELS } from './pyspring-architecture.i18n';
 
 /** Core runtime architecture verified from the pyspring-core repository. */
 @Component({
@@ -9,7 +11,7 @@ import { Component } from '@angular/core';
       class="diagram"
       viewBox="0 0 980 560"
       role="img"
-      aria-label="Architecture diagram of the PySpring framework core"
+      [attr.aria-label]="t().diagramLabel"
     >
       <defs>
         <marker id="ps-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -19,7 +21,7 @@ import { Component } from '@angular/core';
 
       <!-- Application code -->
       <rect class="boundary" x="24" y="28" width="212" height="222" rx="14" />
-      <text class="boundary-title" x="42" y="52">APPLICATION CODE</text>
+      <text class="boundary-title" x="42" y="52">{{ t().applicationCodeTitle }}</text>
 
       <rect class="box" x="42" y="68" width="176" height="34" rx="8" />
       <text class="title" x="130" y="90">Component</text>
@@ -35,83 +37,83 @@ import { Component } from '@angular/core';
 
       <!-- Bootstrap -->
       <rect class="boundary accent-boundary" x="286" y="28" width="222" height="222" rx="14" />
-      <text class="boundary-title accent-text" x="304" y="52">BOOTSTRAP</text>
+      <text class="boundary-title accent-text" x="304" y="52">{{ t().bootstrapTitle }}</text>
 
       <rect class="box accent" x="304" y="68" width="186" height="58" rx="9" />
       <text class="title" x="397" y="92">PySpringApplication</text>
-      <text class="sub" x="397" y="110">app-config · lifecycle</text>
+      <text class="sub" x="397" y="110">{{ t().bootstrapAppSub }}</text>
 
       <rect class="box" x="304" y="140" width="186" height="46" rx="9" />
-      <text class="title" x="397" y="162">Class scanner</text>
-      <text class="sub" x="397" y="178">AST scan · import</text>
+      <text class="title" x="397" y="162">{{ t().classScannerTitle }}</text>
+      <text class="sub" x="397" y="178">{{ t().classScannerSub }}</text>
 
       <rect class="box" x="304" y="196" width="186" height="46" rx="9" />
-      <text class="title" x="397" y="218">Application registry</text>
-      <text class="sub" x="397" y="234">Routes · listeners</text>
+      <text class="title" x="397" y="218">{{ t().applicationRegistryTitle }}</text>
+      <text class="sub" x="397" y="234">{{ t().applicationRegistrySub }}</text>
 
       <!-- IoC container -->
       <rect class="boundary accent-boundary" x="558" y="28" width="398" height="222" rx="14" />
-      <text class="boundary-title accent-text" x="576" y="52">IOC CONTAINER · APPLICATION CONTEXT</text>
+      <text class="boundary-title accent-text" x="576" y="52">{{ t().iocContainerTitle }}</text>
 
       <rect class="box accent" x="576" y="68" width="176" height="58" rx="9" />
-      <text class="title" x="664" y="92">Component manager</text>
-      <text class="sub" x="664" y="110">Singleton · prototype</text>
+      <text class="title" x="664" y="92">{{ t().componentManagerTitle }}</text>
+      <text class="sub" x="664" y="110">{{ t().componentManagerSub }}</text>
 
       <rect class="box" x="764" y="68" width="176" height="58" rx="9" />
-      <text class="title" x="852" y="92">Bean manager</text>
-      <text class="sub" x="852" y="110">create* factories</text>
+      <text class="title" x="852" y="92">{{ t().beanManagerTitle }}</text>
+      <text class="sub" x="852" y="110">{{ t().beanManagerSub }}</text>
 
       <rect class="box" x="576" y="140" width="176" height="58" rx="9" />
-      <text class="title" x="664" y="164">Properties manager</text>
-      <text class="sub" x="664" y="182">JSON · YAML · env vars</text>
+      <text class="title" x="664" y="164">{{ t().propertiesManagerTitle }}</text>
+      <text class="sub" x="664" y="182">{{ t().propertiesManagerSub }}</text>
 
       <rect class="box accent" x="764" y="140" width="176" height="58" rx="9" />
-      <text class="title" x="852" y="164">Field injector</text>
-      <text class="sub" x="852" y="182">Annotations · qualifiers</text>
+      <text class="title" x="852" y="164">{{ t().fieldInjectorTitle }}</text>
+      <text class="sub" x="852" y="182">{{ t().fieldInjectorSub }}</text>
 
-      <text class="annotation" x="576" y="224">Abstract types resolve to a single implementation, or an explicit qualifier.</text>
-      <text class="annotation" x="576" y="240">Lifecycle hooks: post_construct on startup, pre_destroy on shutdown.</text>
+      <text class="annotation" x="576" y="224">{{ t().iocAnnotationResolve }}</text>
+      <text class="annotation" x="576" y="240">{{ t().iocAnnotationLifecycle }}</text>
 
       <!-- Web runtime -->
       <rect class="boundary" x="24" y="292" width="560" height="152" rx="14" />
-      <text class="boundary-title" x="42" y="316">WEB RUNTIME</text>
+      <text class="boundary-title" x="42" y="316">{{ t().webRuntimeTitle }}</text>
 
       <rect class="box" x="42" y="332" width="160" height="58" rx="9" />
-      <text class="title" x="122" y="356">Route metadata</text>
+      <text class="title" x="122" y="356">{{ t().routeMetadataTitle }}</text>
       <text class="sub" x="122" y="374">&#64;GetMapping · &#64;PostMapping</text>
 
       <rect class="box accent" x="216" y="332" width="160" height="58" rx="9" />
-      <text class="title" x="296" y="356">FastAPI routers</text>
-      <text class="sub" x="296" y="374">Bound controller methods</text>
+      <text class="title" x="296" y="356">{{ t().fastApiRoutersTitle }}</text>
+      <text class="sub" x="296" y="374">{{ t().fastApiRoutersSub }}</text>
 
       <rect class="box" x="390" y="332" width="176" height="58" rx="9" />
-      <text class="title" x="478" y="356">Uvicorn ASGI server</text>
-      <text class="sub" x="478" y="374">HTTP entry point</text>
+      <text class="title" x="478" y="356">{{ t().uvicornTitle }}</text>
+      <text class="sub" x="478" y="374">{{ t().uvicornSub }}</text>
 
-      <text class="annotation" x="42" y="414">Ordered Starlette middleware wraps every request.</text>
-      <text class="annotation" x="42" y="430">FastAPI generates OpenAPI and Swagger UI from forwarded route metadata.</text>
+      <text class="annotation" x="42" y="414">{{ t().webAnnotationMiddleware }}</text>
+      <text class="annotation" x="42" y="430">{{ t().webAnnotationOpenApi }}</text>
 
       <!-- Event system -->
       <rect class="boundary" x="608" y="292" width="348" height="152" rx="14" />
-      <text class="boundary-title" x="626" y="316">EVENT SYSTEM</text>
+      <text class="boundary-title" x="626" y="316">{{ t().eventSystemTitle }}</text>
 
       <rect class="box" x="626" y="332" width="142" height="58" rx="9" />
-      <text class="title" x="697" y="356">Publisher</text>
+      <text class="title" x="697" y="356">{{ t().publisherTitle }}</text>
       <text class="sub" x="697" y="374">publish(event)</text>
 
       <rect class="box accent" x="790" y="332" width="148" height="58" rx="9" />
-      <text class="title" x="864" y="356">Worker thread</text>
-      <text class="sub" x="864" y="374">Queue consumer</text>
+      <text class="title" x="864" y="356">{{ t().workerThreadTitle }}</text>
+      <text class="sub" x="864" y="374">{{ t().workerThreadSub }}</text>
 
-      <text class="annotation" x="626" y="414">Listeners registered with &#64;EventListener run sequentially,</text>
-      <text class="annotation" x="626" y="430">off the request thread, isolating publishers from handlers.</text>
+      <text class="annotation" x="626" y="414">{{ t().eventAnnotationSequential }}</text>
+      <text class="annotation" x="626" y="430">{{ t().eventAnnotationIsolation }}</text>
 
       <!-- Connections -->
       <path class="link" d="M236 139 H286" marker-end="url(#ps-arrow)" />
-      <text class="edge-label" x="261" y="130">scan</text>
+      <text class="edge-label" x="261" y="130">{{ t().scanEdge }}</text>
 
       <path class="link" d="M508 139 H558" marker-end="url(#ps-arrow)" />
-      <text class="edge-label" x="533" y="130">register</text>
+      <text class="edge-label" x="533" y="130">{{ t().registerEdge }}</text>
 
       <path class="link" d="M397 250 V292 H122 V332" marker-end="url(#ps-arrow)" />
       <path class="link accent-link" d="M852 250 V292 H697 V332" marker-end="url(#ps-arrow)" />
@@ -122,8 +124,8 @@ import { Component } from '@angular/core';
 
       <!-- Extension note -->
       <rect class="note" x="24" y="480" width="932" height="46" rx="10" />
-      <text class="note-text" x="490" y="502">Starter modules contribute components, beans, properties, and controllers</text>
-      <text class="note-text" x="490" y="518">through Python entry points, extending the container without touching the core</text>
+      <text class="note-text" x="490" y="502">{{ t().noteLine1 }}</text>
+      <text class="note-text" x="490" y="518">{{ t().noteLine2 }}</text>
     </svg>
   `,
   styles: [`
@@ -219,4 +221,6 @@ import { Component } from '@angular/core';
     }
   `]
 })
-export class PySpringArchitectureComponent {}
+export class PySpringArchitectureComponent {
+  protected readonly t = injectLocalized(PYSPRING_ARCHITECTURE_LABELS);
+}

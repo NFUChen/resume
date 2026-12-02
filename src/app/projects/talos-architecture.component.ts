@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { injectLocalized } from '../i18n/inject-localized';
+import { TALOS_ARCHITECTURE_LABELS } from './talos-architecture.i18n';
 
 /**
  * Architecture diagram for the Talos Kubernetes cluster on AWS.
@@ -12,7 +14,7 @@ import { Component } from '@angular/core';
       class="talos-diagram"
       viewBox="0 0 980 660"
       role="img"
-      aria-label="Architecture diagram of the Talos Kubernetes cluster on AWS"
+      [attr.aria-label]="t().diagramLabel"
     >
       <defs>
         <marker id="talos-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -23,26 +25,26 @@ import { Component } from '@angular/core';
       <!-- ===== Ingress path (workload traffic) ===== -->
       <g>
         <rect class="box" x="40" y="20" width="200" height="46" rx="8" />
-        <text class="title" x="140" y="40">Internet users</text>
+        <text class="title" x="140" y="40">{{ t().internetUsersTitle }}</text>
         <text class="sub" x="140" y="56">HTTPS</text>
 
         <rect class="box" x="40" y="86" width="200" height="46" rx="8" />
         <text class="title" x="140" y="106">Route 53</text>
-        <text class="sub" x="140" y="122">wildcard DNS + ACM TLS</text>
+        <text class="sub" x="140" y="122">{{ t().route53Sub }}</text>
 
         <rect class="box accent" x="40" y="152" width="200" height="46" rx="8" />
-        <text class="title" x="140" y="172">Application Load Balancer</text>
-        <text class="sub" x="140" y="188">:80 redirect to :443</text>
+        <text class="title" x="140" y="172">{{ t().applicationLoadBalancerTitle }}</text>
+        <text class="sub" x="140" y="188">{{ t().applicationLoadBalancerSub }}</text>
       </g>
 
       <!-- ===== Control path (cluster management) ===== -->
       <g>
         <rect class="box" x="260" y="20" width="200" height="46" rx="8" />
-        <text class="title" x="360" y="40">Cluster Admin</text>
+        <text class="title" x="360" y="40">{{ t().clusterAdminTitle }}</text>
         <text class="sub" x="360" y="56">talosctl · kubectl</text>
 
         <rect class="box accent" x="260" y="110" width="200" height="46" rx="8" />
-        <text class="title" x="360" y="130">Network Load Balancer</text>
+        <text class="title" x="360" y="130">{{ t().networkLoadBalancerTitle }}</text>
         <text class="sub" x="360" y="146">TCP :6443</text>
       </g>
 
@@ -54,30 +56,30 @@ import { Component } from '@angular/core';
 
       <path class="link" d="M360 66 V110" marker-end="url(#talos-arrow)" />
       <path class="link" d="M360 156 V300" marker-end="url(#talos-arrow)" />
-      <text class="edge-label" x="370" y="243">Kubernetes API</text>
+      <text class="edge-label" x="370" y="243">{{ t().kubernetesApiEdge }}</text>
 
       <!-- ===== AWS VPC ===== -->
       <rect class="region" x="20" y="256" width="700" height="286" rx="14" />
-      <text class="region-label" x="38" y="280">AWS Region · VPC · 3 public subnets across 3 availability zones</text>
+      <text class="region-label" x="38" y="280">{{ t().vpcRegionLabel }}</text>
 
       <rect class="box" x="40" y="300" width="200" height="68" rx="8" />
       <text class="title" x="140" y="322">Worker ASG</text>
-      <text class="sub" x="140" y="340">Spot t3.large · 0–5 nodes</text>
-      <text class="sub" x="140" y="356">ephemeral · self-healing</text>
+      <text class="sub" x="140" y="340">{{ t().workerAsgSub1 }}</text>
+      <text class="sub" x="140" y="356">{{ t().workerAsgSub2 }}</text>
 
       <rect class="box" x="260" y="300" width="200" height="68" rx="8" />
-      <text class="title" x="360" y="322">Talos control plane</text>
+      <text class="title" x="360" y="322">{{ t().controlPlaneTitle }}</text>
       <text class="sub" x="360" y="340">1× t3.medium</text>
-      <text class="sub" x="360" y="356">long-lived · KubeSpan</text>
+      <text class="sub" x="360" y="356">{{ t().controlPlaneSub2 }}</text>
 
       <rect class="box" x="480" y="300" width="200" height="68" rx="8" />
-      <text class="title" x="580" y="322">WireGuard gateway</text>
-      <text class="sub" x="580" y="340">EC2 + Elastic IP</text>
-      <text class="sub" x="580" y="356">site-to-site VPN</text>
+      <text class="title" x="580" y="322">{{ t().wireguardGatewayTitle }}</text>
+      <text class="sub" x="580" y="340">{{ t().wireguardGatewaySub1 }}</text>
+      <text class="sub" x="580" y="356">{{ t().wireguardGatewaySub2 }}</text>
 
       <!-- ===== Worker lifecycle ===== -->
       <rect class="box subtle" x="40" y="396" width="315" height="124" rx="10" />
-      <text class="group-title" x="56" y="420">WORKER LIFECYCLE</text>
+      <text class="group-title" x="56" y="420">{{ t().workerLifecycleTitle }}</text>
 
       <rect class="chip accent" x="56" y="436" width="136" height="26" rx="13" />
       <text class="chip-text" x="124" y="453">Cluster Autoscaler</text>
@@ -85,15 +87,15 @@ import { Component } from '@angular/core';
       <rect class="chip accent" x="216" y="436" width="122" height="26" rx="13" />
       <text class="chip-text" x="277" y="453">Worker ASG</text>
 
-      <text class="annotation" x="56" y="485">Autoscaler adjusts desired capacity.</text>
-      <text class="annotation" x="56" y="502">ASG replaces interrupted Spot workers.</text>
+      <text class="annotation" x="56" y="485">{{ t().autoscalerAnnotation }}</text>
+      <text class="annotation" x="56" y="502">{{ t().asgReplacesAnnotation }}</text>
 
       <!-- ===== Cluster services ===== -->
       <rect class="box subtle" x="370" y="396" width="330" height="124" rx="10" />
-      <text class="group-title" x="386" y="420">CLUSTER SERVICES</text>
+      <text class="group-title" x="386" y="420">{{ t().clusterServicesTitle }}</text>
 
       <rect class="chip" x="386" y="436" width="132" height="26" rx="13" />
-      <text class="chip-text" x="452" y="453">Traefik ingress</text>
+      <text class="chip-text" x="452" y="453">{{ t().traefikIngressChip }}</text>
 
       <rect class="chip" x="530" y="436" width="138" height="26" rx="13" />
       <text class="chip-text" x="599" y="453">Metrics Server</text>
@@ -108,34 +110,34 @@ import { Component } from '@angular/core';
 
       <!-- ===== Remote sites ===== -->
       <rect class="region muted" x="750" y="286" width="200" height="96" rx="12" />
-      <text class="region-label" x="768" y="310">Peered networks</text>
-      <text class="sub left" x="768" y="332">On-premise network</text>
-      <text class="sub left" x="768" y="350">Remote cloud region</text>
-      <text class="sub left" x="768" y="368">encrypted overlay routing</text>
+      <text class="region-label" x="768" y="310">{{ t().peeredNetworksLabel }}</text>
+      <text class="sub left" x="768" y="332">{{ t().onPremiseNetwork }}</text>
+      <text class="sub left" x="768" y="350">{{ t().remoteCloudRegion }}</text>
+      <text class="sub left" x="768" y="368">{{ t().encryptedOverlayRouting }}</text>
 
       <path class="link dashed" d="M680 334 H750" marker-end="url(#talos-arrow)" marker-start="url(#talos-arrow)" />
 
       <!-- ===== Managed AWS services ===== -->
       <rect class="box" x="40" y="576" width="200" height="52" rx="8" />
       <text class="title" x="140" y="598">RDS PostgreSQL 15</text>
-      <text class="sub" x="140" y="614">automated snapshots</text>
+      <text class="sub" x="140" y="614">{{ t().rdsSub }}</text>
 
       <rect class="box" x="260" y="576" width="200" height="52" rx="8" />
       <text class="title" x="360" y="598">Amazon EFS</text>
-      <text class="sub" x="360" y="614">shared storage</text>
+      <text class="sub" x="360" y="614">{{ t().efsSub }}</text>
 
       <rect class="box" x="480" y="576" width="200" height="52" rx="8" />
       <text class="title" x="580" y="598">Amazon SQS</text>
-      <text class="sub" x="580" y="614">queues + DLQ</text>
+      <text class="sub" x="580" y="614">{{ t().sqsSub }}</text>
 
       <path class="link" d="M140 520 V576" marker-end="url(#talos-arrow)" />
       <path class="link" d="M360 520 V576" marker-end="url(#talos-arrow)" />
       <path class="link" d="M520 520 V548 H580 V576" marker-end="url(#talos-arrow)" />
 
       <!-- ===== Provisioning note ===== -->
-      <text class="footnote" x="750" y="576">Provisioned with Terraform</text>
-      <text class="footnote" x="750" y="596">Talos machine configs</text>
-      <text class="footnote" x="750" y="616">generated and bootstrapped</text>
+      <text class="footnote" x="750" y="576">{{ t().footnoteLine1 }}</text>
+      <text class="footnote" x="750" y="596">{{ t().footnoteLine2 }}</text>
+      <text class="footnote" x="750" y="616">{{ t().footnoteLine3 }}</text>
     </svg>
   `,
   styles: [`
@@ -260,4 +262,6 @@ import { Component } from '@angular/core';
     }
   `]
 })
-export class TalosArchitectureComponent {}
+export class TalosArchitectureComponent {
+  protected readonly t = injectLocalized(TALOS_ARCHITECTURE_LABELS);
+}
