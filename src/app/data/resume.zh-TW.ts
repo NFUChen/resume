@@ -16,7 +16,7 @@ export const RESUME_ZH_TW: ResumeContent = {
     { id: 'containers', title: '容器與編排', items: ['Kubernetes', 'Helm', 'Docker', 'Docker Compose'] },
     { id: 'infrastructure', title: '基礎架構與自動化', items: ['Terraform', 'Ansible', 'GitHub Actions', 'CI/CD', 'Linux'] },
     { id: 'cloud', title: '雲端平台', items: ['AWS', 'Microsoft Azure', 'Oracle Cloud Infrastructure'] },
-    { id: 'ai', title: 'AI / ML 基礎架構', items: ['Ray', 'vLLM 模型服務'] },
+    { id: 'ai', title: 'AI / ML 基礎架構', items: ['vLLM 模型服務'] },
     { id: 'observability', title: '可觀測性', items: ['Prometheus', 'Grafana', 'OpenTelemetry'] },
     { id: 'networking', title: '網路與資安', items: ['WireGuard', 'VPN 技術'] },
     { id: 'programming', title: '程式語言', items: ['Python', 'Go', 'Java (Spring Boot)', 'TypeScript (Angular)'] }
@@ -26,7 +26,7 @@ export const RESUME_ZH_TW: ResumeContent = {
       period: '2024/09 - 至今',
       title: 'Trend Micro',
       role: '雲端基礎架構工程師',
-      summary: '橫跨兩個團隊建置並自動化正式環境基礎架構：零信任網路存取 / 資安 SaaS 平台，以及支援 Trend AI 的 AI 基礎架構（Ray/vLLM 模型服務）。',
+      summary: '橫跨兩個團隊建置並自動化正式環境基礎架構：零信任網路存取 / 資安 SaaS 平台，以及支援 Trend AI 的 AI 基礎架構（vLLM 模型服務）。',
       teams: [
         {
           name: 'AI 基礎架構 / Trend AI',
@@ -34,7 +34,7 @@ export const RESUME_ZH_TW: ResumeContent = {
           achievementGroups: [
             { category: '地端 AI 交付', items: ['在 **兩個月期限** 內，於地端 Kubernetes 上交付 LLM 與 embedding 推論服務，支援 Sovereign and Private Cloud（SPC，主權與私有雲）產品，讓政府應用情境能在客戶自主控管的基礎架構中進行自代管推論'], techStack: ['Kubernetes', 'Helm', 'vLLM'] },
             { category: 'AI 服務管線', items: ['整合 Helm chart CI/CD，並將具版本的 OCI 製品發布至 JFrog Artifactory，讓下游模型服務部署具備可追溯的建置版本與拉取參照'], techStack: ['Helm', 'GitHub Actions', 'JFrog Artifactory', 'OCI artifacts'] },
-            { category: '可觀測性', items: ['開發以 Helm 為基礎的 Ray/vLLM 推論可觀測性與告警設計，將服務可用性、延遲劣化、GPU 故障與容量壓力訊號對應到依嚴重程度分級的升級路徑'], techStack: ['Prometheus', 'Alertmanager', 'Grafana', 'Helm', 'Ray', 'vLLM'] },
+            { category: '可觀測性', items: ['開發以 Helm 為基礎的 vLLM 推論可觀測性與告警設計，將服務可用性、延遲劣化、GPU 故障與容量壓力訊號對應到依嚴重程度分級的升級路徑'], techStack: ['Prometheus', 'Alertmanager', 'Grafana', 'Helm', 'vLLM'] },
             { category: 'GPU 成本與業務洞察', items: ['建置自動化的每日管線，結合叢集 GPU 使用量與 AWS 帳單，將依團隊與依模型區分的 GPU 成本發布至共用儀表板', '首度讓管理層與產品團隊能每日檢視 **39 個 AI 模型部署** 依團隊與模型區分的 GPU 支出，將 GPU 成本從一張共用的雲端帳單轉為各團隊自行負責的成本', '同時呈現各模型的 **每 1M tokens 成本** 與商用 LLM API 相同 tokens 的價格，協助自建或採購決策，看出哪些自代管模型划算、哪些直接購買更便宜', '將 GPU 使用量轉化為容量規劃訊號：作為 Savings Plan 規模評估依據的常駐 GPU 基準量、可整併的閒置容量，以及等待 GPU 而受阻的團隊'], techStack: ['Python', 'Kubernetes CronJob', 'Prometheus', 'AWS Cost Explorer', 'Amazon S3', 'Amazon Athena', 'Grafana', 'Terraform', 'Helm'] }
           ]
         },

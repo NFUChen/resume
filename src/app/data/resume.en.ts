@@ -16,7 +16,7 @@ const coreSkills: SkillCategory[] = [
   { id: 'containers', title: 'Container & Orchestration', items: ['Kubernetes', 'Helm', 'Docker', 'Docker Compose'] },
   { id: 'infrastructure', title: 'Infrastructure & Automation', items: ['Terraform', 'Ansible', 'GitHub Actions', 'CI/CD', 'Linux'] },
   { id: 'cloud', title: 'Cloud Platforms', items: ['AWS', 'Microsoft Azure', 'Oracle Cloud Infrastructure'] },
-  { id: 'ai', title: 'AI / ML Infrastructure', items: ['Ray', 'vLLM model serving'] },
+  { id: 'ai', title: 'AI / ML Infrastructure', items: ['vLLM model serving'] },
   { id: 'observability', title: 'Observability', items: ['Prometheus', 'Grafana', 'OpenTelemetry'] },
   { id: 'networking', title: 'Networking & Security', items: ['WireGuard', 'VPN Technology'] },
   { id: 'programming', title: 'Programming', items: ['Python', 'Go', 'Java (Spring Boot)', 'TypeScript (Angular)'] }
@@ -27,7 +27,7 @@ const experience: ExperienceItem[] = [
     period: 'Sep 2024 - Present',
     title: 'Trend Micro',
     role: 'Cloud Infrastructure Engineer',
-    summary: 'Building and automating production infrastructure across two teams: a Zero Trust Network Access / Security SaaS platform, and AI infrastructure (Ray/vLLM model serving) for Trend AI.',
+    summary: 'Building and automating production infrastructure across two teams: a Zero Trust Network Access / Security SaaS platform, and AI infrastructure (vLLM model serving) for Trend AI.',
     teams: [
       {
         name: 'AI Infrastructure / Trend AI',
@@ -35,7 +35,7 @@ const experience: ExperienceItem[] = [
         achievementGroups: [
           { category: 'On-premises AI delivery', items: ['Delivered LLM and embedding inference services on on-premises Kubernetes within a **two-month deadline** for the Sovereign and Private Cloud (SPC) offering, enabling self-hosted inference in customer-controlled infrastructure for government use cases'], techStack: ['Kubernetes', 'Helm', 'vLLM'] },
           { category: 'AI serving pipeline', items: ['Integrated Helm chart CI/CD with versioned OCI artifact publishing to JFrog Artifactory, giving downstream model-serving deployments traceable build versions and pull references'], techStack: ['Helm', 'GitHub Actions', 'JFrog Artifactory', 'OCI artifacts'] },
-          { category: 'Observability', items: ['Developed a Helm-based observability and alerting design for Ray/vLLM inference, mapping service availability, latency degradation, GPU faults, and capacity-pressure signals to severity-based escalation paths'], techStack: ['Prometheus', 'Alertmanager', 'Grafana', 'Helm', 'Ray', 'vLLM'] },
+          { category: 'Observability', items: ['Developed a Helm-based observability and alerting design for vLLM inference, mapping service availability, latency degradation, GPU faults, and capacity-pressure signals to severity-based escalation paths'], techStack: ['Prometheus', 'Alertmanager', 'Grafana', 'Helm', 'vLLM'] },
           { category: 'GPU cost & business insight', items: ['Built an automated daily pipeline that combines cluster GPU usage with the AWS bill and publishes GPU cost by team and by model to a shared dashboard', 'Gave leadership and product teams their first daily view of GPU spend by team and by model across **39 AI model deployments**, turning GPU cost from one shared cloud bill into costs each team owns', 'Enabled build-vs-buy decisions by reporting each model\'s **cost per 1M tokens** next to the price of the same tokens from commercial LLM APIs, showing which self-hosted models pay off and which would be cheaper to buy', 'Turned GPU usage into capacity-planning signals: the always-on GPU baseline for Savings Plan sizing, idle capacity that can be consolidated, and teams blocked waiting for GPUs'], techStack: ['Python', 'Kubernetes CronJob', 'Prometheus', 'AWS Cost Explorer', 'Amazon S3', 'Amazon Athena', 'Grafana', 'Terraform', 'Helm'] }
         ]
       },

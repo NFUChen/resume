@@ -57,7 +57,7 @@ const RESUME_KEEP_ENGLISH: readonly string[] = [
   ...resumeNeutralValues(RESUME.en),
   // Skill badges that are product, technology, or code names.
   'Helm', 'Docker', 'Docker Compose', 'Ansible', 'GitHub Actions', 'CI/CD', 'Linux', 'AWS', 'Microsoft Azure',
-  'Oracle Cloud Infrastructure', 'Ray', 'Prometheus', 'Grafana', 'OpenTelemetry', 'WireGuard', 'Python', 'Go',
+  'Oracle Cloud Infrastructure', 'Prometheus', 'Grafana', 'OpenTelemetry', 'WireGuard', 'Python', 'Go',
   'Java (Spring Boot)', 'TypeScript (Angular)'
 ];
 
