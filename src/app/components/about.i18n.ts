@@ -2,7 +2,6 @@ import { Localized } from '../i18n/language';
 
 const en = {
   badge: 'AVAILABLE FOR INFRASTRUCTURE & SRE ROLES',
-  availability: 'Open to Taipei (Hybrid)',
   summaryHeading: 'Professional Summary',
   summary: 'Cloud Infrastructure Engineer with 4+ years of experience building and operating production environments on AWS, Azure, OCI, and Kubernetes. Hands-on with Zero Trust Network Access (ZTNA) and VPN networking internals, as well as deploying and monitoring AI inference services, Infrastructure as Code, and CI/CD.',
   focusHeading: 'Focus Areas',
@@ -20,7 +19,6 @@ const en = {
 export type AboutMessages = typeof en;
 const zhTW: AboutMessages = {
   badge: '開放基礎架構與 SRE 職缺',
-  availability: '可接受台北（混合辦公）',
   summaryHeading: '專業摘要',
   summary: '雲端基礎架構工程師，4 年以上經驗，主要在 AWS、Azure、OCI 與 Kubernetes 上建置和維運正式環境。具備零信任網路存取（ZTNA）與 VPN 的網路底層經驗，也熟悉 AI 推論服務的部署與監控、IaC 與 CI/CD。',
   focusHeading: '專長領域',
