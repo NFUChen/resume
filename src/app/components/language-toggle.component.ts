@@ -35,9 +35,10 @@ export class LanguageToggleComponent {
   protected readonly t: Signal<LanguageToggleMessages> = injectLocalized(LANGUAGE_TOGGLE_MESSAGES);
 
   select(language: Language): void {
-    this.languageService.setLanguage(language);
+    const persisted = this.languageService.setLanguage(language);
+    // Without working storage the URL is the only place the choice can survive a reload.
     void this.router.navigate([], {
-      queryParams: { lang: null },
+      queryParams: { lang: persisted ? null : language },
       queryParamsHandling: 'merge',
       replaceUrl: true
     });

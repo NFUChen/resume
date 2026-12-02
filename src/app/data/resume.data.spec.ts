@@ -82,6 +82,24 @@ function textLeaves(value: unknown, path: string, out: { path: string; value: st
   return out;
 }
 
+/** Paths where the translation lacks, or adds, a field compared with English. Optional fields included. */
+function structureDifferences(english: unknown, translated: unknown, path: string): string[] {
+  if (Array.isArray(english)) {
+    const items: unknown[] = Array.isArray(translated) ? translated : [];
+    const lengthProblem = items.length === english.length ? [] : [`${path} length differs`];
+    return [...lengthProblem, ...english.flatMap((item, index) => structureDifferences(item, items[index], `${path}[${index}]`))];
+  }
+  if (typeof english === 'object' && english !== null) {
+    const record = (typeof translated === 'object' && translated !== null ? translated : {}) as Record<string, unknown>;
+    const missing = Object.keys(english).filter(key => !(key in record)).map(key => `${path}.${key} is missing`);
+    const extra = Object.keys(record).filter(key => !(key in english)).map(key => `${path}.${key} is extra`);
+    const nested = Object.entries(english).filter(([key]) => key in record)
+      .flatMap(([key, value]) => structureDifferences(value, record[key], `${path}.${key}`));
+    return [...missing, ...extra, ...nested];
+  }
+  return [];
+}
+
 describe('resume data', () => {
   describe('markup checker', () => {
     const glossary: GlossaryTerm[] = [{ term: 'point of presence', definition: 'x' }];
@@ -104,12 +122,13 @@ describe('resume data', () => {
     for (const language of SUPPORTED_LANGUAGES) {
       const other = RESUME[language];
 
-      it(`${language}: skill category ids, urls, and tech stacks equal English`, () => {
+      it(`${language}: skill category ids, urls, and experience tech stacks equal English`, () => {
         expect(other.coreSkills.map(c => c.id)).toEqual(en.coreSkills.map(c => c.id));
         expect(other.profile.linkedin).toBe(en.profile.linkedin);
         expect(other.profile.github).toBe(en.profile.github);
-        expect(other.projects.map(p => [p.id, p.githubUrl, p.liveUrl, p.projectLink, p.imageUrl, p.technologies]))
-          .toEqual(en.projects.map(p => [p.id, p.githubUrl, p.liveUrl, p.projectLink, p.imageUrl, p.technologies]));
+        expect(other.projects.map(p => [p.id, p.githubUrl, p.liveUrl, p.projectLink, p.imageUrl]))
+          .toEqual(en.projects.map(p => [p.id, p.githubUrl, p.liveUrl, p.projectLink, p.imageUrl]));
+        expect(other.projects.map(p => p.technologies?.length)).toEqual(en.projects.map(p => p.technologies?.length));
         const stacks = (c: ResumeContent) => c.experience.map(item => [
           (item.achievementGroups ?? []).map(g => g.techStack),
           (item.teams ?? []).map(t => t.achievementGroups.map(g => g.techStack))
@@ -117,6 +136,19 @@ describe('resume data', () => {
         expect(stacks(other)).toEqual(stacks(en));
       });
     }
+  });
+
+  describe('structure', () => {
+    it('zh-TW has every field that English has, including optional ones', () => {
+      expect(structureDifferences(RESUME.en, RESUME['zh-TW'], 'resume')).toEqual([]);
+    });
+
+    it('reports an optional field that is missing from the translation', () => {
+      const en = { id: 'p', items: [{ title: 'T', period: 'P' }] };
+      const zh = { id: 'p', items: [{ title: '標題' }] };
+
+      expect(structureDifferences(en, zh, 'p')).toEqual(['p.items[0].period is missing']);
+    });
   });
 
   describe('inline markup', () => {

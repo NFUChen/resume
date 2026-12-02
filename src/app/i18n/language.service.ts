@@ -11,12 +11,31 @@ export class LanguageService {
 
   readonly language: Signal<Language> = this.active.asReadonly();
 
-  setLanguage(language: Language): void {
+  constructor() {
+    // A valid URL language is an explicit choice, so keep it after navigation drops the query parameter.
+    const fromUrl = this.fromQueryString();
+    if (fromUrl) {
+      this.persist(fromUrl);
+    }
+  }
+
+  /** Returns true when the choice was saved to storage, false when the URL must carry it. */
+  setLanguage(language: Language): boolean {
     this.active.set(language);
+    return this.persist(language);
+  }
+
+  private persist(language: Language): boolean {
+    const storage = this.environment.storage;
+    if (!storage) {
+      return false;
+    }
     try {
-      this.environment.storage?.setItem(STORAGE_KEY, language);
+      storage.setItem(STORAGE_KEY, language);
+      return true;
     } catch (error) {
       console.warn('Could not persist the language choice.', error);
+      return false;
     }
   }
 

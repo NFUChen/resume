@@ -69,6 +69,21 @@ describe('LanguageToggleComponent', () => {
     expect(TestBed.inject(LanguageService).language()).toBe('en');
   });
 
+  it('keeps lang in the URL when storage is unavailable', async () => {
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [LanguageToggleComponent],
+      providers: [provideRouter([]), provideTestLanguage('en', { storage: null, queryString: '?page=about' })]
+    }).compileComponents();
+    await TestBed.inject(Router).navigateByUrl('/?page=about');
+    const { fixture, buttons } = render();
+
+    buttons[1].click();
+    await fixture.whenStable();
+
+    expect(TestBed.inject(Location).path()).toBe('?page=about&lang=zh-TW');
+  });
+
   it('has complete translations', () => {
     expectCompleteTranslation(LANGUAGE_TOGGLE_MESSAGES);
   });

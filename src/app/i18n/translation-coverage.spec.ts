@@ -22,8 +22,9 @@ const KEEP_ENGLISH: readonly string[] = [
   'Kubernetes',
   'Terraform',
   'Kubernetes API',
+  'Application Load Balancer',
+  'Network Load Balancer',
   'EC2 + Elastic IP',
-  'Ansible over SSH',
   'WireGuard Control Plane',
   '2015 - 2020'
 ];

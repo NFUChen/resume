@@ -32,7 +32,7 @@ export const RESUME_ZH_TW: ResumeContent = {
           name: 'AI 基礎架構 / Trend AI',
           summary: '涵蓋 Kubernetes、Helm、容器映像檔、可觀測性與部署自動化的 AI 基礎架構交付流程。',
           achievementGroups: [
-            { category: '地端 AI 交付', items: ['在 **兩個月期限** 內，於地端 Kubernetes 上交付 LLM 與 embedding 推論服務，支援主權與私有雲（SPC）產品，讓政府應用情境能在客戶自主控管的基礎架構中進行自代管推論'], techStack: ['Kubernetes', 'Helm', 'vLLM'] },
+            { category: '地端 AI 交付', items: ['在 **兩個月期限** 內，於地端 Kubernetes 上交付 LLM 與 embedding 推論服務，支援 Sovereign and Private Cloud（SPC，主權與私有雲）產品，讓政府應用情境能在客戶自主控管的基礎架構中進行自代管推論'], techStack: ['Kubernetes', 'Helm', 'vLLM'] },
             { category: 'AI 服務管線', items: ['整合 Helm chart CI/CD，並將具版本的 OCI 製品發布至 JFrog Artifactory，讓下游模型服務部署具備可追溯的建置版本與拉取參照'], techStack: ['Helm', 'GitHub Actions', 'JFrog Artifactory', 'OCI artifacts'] },
             { category: '可觀測性', items: ['開發以 Helm 為基礎的 Ray/vLLM 推論可觀測性與告警設計，將服務可用性、延遲劣化、GPU 故障與容量壓力訊號對應到依嚴重程度分級的升級路徑'], techStack: ['Prometheus', 'Alertmanager', 'Grafana', 'Helm', 'Ray', 'vLLM'] },
             { category: 'GPU 成本與業務洞察', items: ['建置自動化的每日管線，結合叢集 GPU 使用量與 AWS 帳單，將依團隊與依模型區分的 GPU 成本發布至共用儀表板', '首度讓管理層與產品團隊能每日檢視 **39 個 AI 模型部署** 依團隊與模型區分的 GPU 支出，將 GPU 成本從一張共用的雲端帳單轉為各團隊自行負責的成本', '同時呈現各模型的 **每 1M tokens 成本** 與商用 LLM API 相同 tokens 的價格，協助自建或採購決策，看出哪些自代管模型划算、哪些直接購買更便宜', '將 GPU 使用量轉化為容量規劃訊號：作為 Savings Plan 規模評估依據的常駐 GPU 基準量、可整併的閒置容量，以及等待 GPU 而受阻的團隊'], techStack: ['Python', 'Kubernetes CronJob', 'Prometheus', 'AWS Cost Explorer', 'Amazon S3', 'Amazon Athena', 'Grafana', 'Terraform', 'Helm'] }
@@ -84,7 +84,7 @@ export const RESUME_ZH_TW: ResumeContent = {
       id: 'pyspring', title: 'PySpring 框架', period: '2023/10 - 至今', tooltip: '開源專案',
       overview: '受 Spring Boot 啟發的 Python Web 框架，著重開發者體驗與框架層級的設計。',
       architecture: '類別掃描 → IoC 容器 → FastAPI 路由與中介軟體 → 佇列化的行程內事件',
-      technologies: ['Python', 'FastAPI', 'Pydantic', 'Uvicorn', 'OpenAPI', 'Dependency Injection', 'Pub/Sub'],
+      technologies: ['Python', 'FastAPI', 'Pydantic', 'Uvicorn', 'OpenAPI', '依賴注入', '發布／訂閱'],
       features: ['以註解驅動的 IoC 容器，支援 singleton 與 prototype 範圍、限定詞與抽象型別解析', '宣告式 REST 控制器與請求對應，並由 FastAPI 產生 OpenAPI 文件', '行程內的發布／訂閱事件，以佇列搭配背景執行緒分派', '跨元件、工廠 Bean 與 Pydantic 驗證屬性的型別註解欄位注入', '可擴充的核心，具備生命週期掛鉤、有序中介軟體，以及透過 entry point 自動發現的 starter 模組'],
       description: '一項長期進行的框架層級設計實驗，驗證更好的抽象是否能具體改善團隊的開發體驗。',
       projectLink: 'https://pythonspring.github.io/pyspring-docs', buttonText: '檢視文件', githubUrl: 'https://github.com/PythonSpring/pyspring-core',

@@ -51,7 +51,7 @@ const zhTW: PySpringArchitectureLabels = {
   applicationRegistryTitle: '應用程式註冊表',
   applicationRegistrySub: '路由 · 監聽器',
   bootstrapTitle: '啟動',
-  iocContainerTitle: 'IOC 容器 · 應用程式內容',
+  iocContainerTitle: 'IoC 容器 · 應用程式上下文',
   componentManagerTitle: '元件管理器',
   componentManagerSub: '單例 · 原型',
   beanManagerTitle: 'Bean 管理器',

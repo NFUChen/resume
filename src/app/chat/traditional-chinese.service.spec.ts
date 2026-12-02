@@ -26,6 +26,17 @@ describe('TraditionalChineseService', () => {
     expect(service.shouldConvertReply('What is William experienced with?', 'en')).toBeFalse();
   });
 
+  it('does not convert replies for Japanese questions on the zh-TW site', () => {
+    expect(service.shouldConvertReply('このプロジェクトについて教えてください', 'zh-TW')).toBeFalse();
+  });
+
+  it('does not convert Japanese replies that contain Han characters', async () => {
+    await service.prepare();
+    const reply = '経験は雲のインフラです。';
+
+    expect(service.convert(reply)).toBe(reply);
+  });
+
   it('converts replies for English questions when the site language is zh-TW', () => {
     expect(service.shouldConvertReply('What is William experienced with?', 'zh-TW')).toBeTrue();
   });

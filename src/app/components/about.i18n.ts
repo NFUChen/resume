@@ -30,7 +30,7 @@ const zhTW: AboutMessages = {
     '橫跨 AWS、Microsoft Azure 與 Oracle Cloud Infrastructure 的多雲維運',
     '以 Ray 與 vLLM 建構 AI 模型服務基礎架構',
     'Prometheus 可觀測性、告警與正式環境事件應變',
-    '雲端網路、WireGuard VPN 與跨區域可靠性工程',
+    '雲端網路、WireGuard VPN 與區域可靠性工程',
     '透過 PySpring 專案開發開源框架'
   ]
 };

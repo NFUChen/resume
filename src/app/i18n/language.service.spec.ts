@@ -83,6 +83,25 @@ describe('LanguageService', () => {
     expect(storage.getItem('language')).toBe('zh-TW');
   });
 
+  it('persists a valid URL language so it survives navigation and reload', () => {
+    const storage = createMemoryStorage();
+    createService({ queryString: '?lang=zh-TW', storage });
+
+    expect(storage.getItem('language')).toBe('zh-TW');
+  });
+
+  it('reports false from setLanguage when storage is null', () => {
+    expect(createService({ storage: null }).setLanguage('zh-TW')).toBeFalse();
+  });
+
+  it('reports false from setLanguage when storage throws on write', () => {
+    expect(createService({ storage: throwingStorage }).setLanguage('zh-TW')).toBeFalse();
+  });
+
+  it('reports true from setLanguage when storage works', () => {
+    expect(createService({}).setLanguage('zh-TW')).toBeTrue();
+  });
+
   it('updates the signal when storage throws on write', () => {
     const service = createService({ storage: throwingStorage });
 

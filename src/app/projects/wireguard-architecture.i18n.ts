@@ -50,7 +50,7 @@ const zhTW: WireGuardArchitectureLabels = {
   peersSub1: '伺服器 · 用戶端',
   peersSub2: '站對站連線',
   statusNote: '透過驗證 playbook 取得狀態',
-  ansibleOverSshEdge: 'Ansible over SSH',
+  ansibleOverSshEdge: '透過 SSH 執行 Ansible',
   rolloutLifecycleTitle: '部署生命週期',
   desiredStateChip: '期望狀態',
   generateConfigChip: '產生設定',

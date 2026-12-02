@@ -3,6 +3,8 @@ import { Language } from '../i18n/language';
 import type { ConverterFunction } from 'opencc-js/core';
 
 const CHINESE_CHARACTER = /\p{Script=Han}/u;
+/** Japanese and Korean text shares Han characters with Chinese but must not be converted. */
+const JAPANESE_OR_KOREAN = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 
 @Injectable({ providedIn: 'root' })
 export class TraditionalChineseService {
@@ -11,6 +13,9 @@ export class TraditionalChineseService {
 
   /** Replies are Taiwan Traditional Chinese for Chinese questions and on the zh-TW site. */
   shouldConvertReply(userMessage: string, language: Language): boolean {
+    if (JAPANESE_OR_KOREAN.test(userMessage)) {
+      return false;
+    }
     return language === 'zh-TW' || CHINESE_CHARACTER.test(userMessage);
   }
 
@@ -27,9 +32,12 @@ export class TraditionalChineseService {
     this.converter = await this.loading;
   }
 
-  /** Returns the input unchanged when the dictionaries are not loaded yet. */
+  /** Returns the input unchanged when the dictionaries are not loaded yet or the text is Japanese or Korean. */
   convert(value: string): string {
-    return this.converter ? this.converter(value) : value;
+    if (!this.converter || JAPANESE_OR_KOREAN.test(value)) {
+      return value;
+    }
+    return this.converter(value);
   }
 
   private async createConverter(): Promise<ConverterFunction> {

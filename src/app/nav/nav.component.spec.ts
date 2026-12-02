@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { LanguageService } from '../i18n/language.service';
 import { expectCompleteTranslation, provideTestLanguage } from '../i18n/testing';
 import { NavComponent } from './nav.component';
@@ -30,6 +30,16 @@ describe('NavComponent', () => {
     fixture.detectChanges();
 
     expect(root.querySelector('.navbar-center .nav-link')?.textContent).toContain(NAV_MESSAGES['zh-TW'].about);
+  });
+
+  it('keeps the lang query parameter on navigation links', async () => {
+    await TestBed.inject(Router).navigateByUrl('/?page=about&lang=zh-TW');
+    const fixture = TestBed.createComponent(NavComponent);
+    fixture.detectChanges();
+
+    const link = (fixture.nativeElement as HTMLElement).querySelector('.navbar-center .nav-link') as HTMLAnchorElement;
+
+    expect(link.getAttribute('href')).toContain('lang=zh-TW');
   });
 
   it('has complete translations', () => {
