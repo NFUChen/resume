@@ -10,7 +10,7 @@ export const RESUME_ZH_TW: ResumeContent = {
     yearsOfExperience: '4+',
     linkedin: 'https://linkedin.com/in/william-chen-3258a6199',
     github: 'https://github.com/NFUChen',
-    summary: '雲端基礎架構工程師，具備 4 年以上經驗，專長於跨 AWS、Azure、Oracle Cloud 與 Kubernetes 環境建置並自動化正式環境基礎架構。將 VPN 接入點（PoP）故障偵測時間的觀測上限縮短約 70%，並以可在 1 分鐘內完成的流程取代需耗時半天的人工多雲憑證輪替。在兩個月期限內為主權雲產品交付地端 Kubernetes 上的 LLM 推論服務，針對 39 個 AI 模型部署建立依團隊與模型區分的每日 GPU 成本可視性，並曾建置涵蓋 60 條產線的工廠生產平台，每個作業日省下預估 63 人時的人工對帳工作。'
+    summary: '雲端基礎架構工程師，具備 4 年以上經驗，專長於跨 AWS、Azure、Oracle Cloud 與 Kubernetes 環境建置並自動化正式環境基礎架構。將 VPN 接入點（PoP）故障偵測時間的觀測上限縮短約 70%，並以可在 1 分鐘內完成的流程取代需耗時半天的人工多雲憑證輪替。在兩個月期限內為主權雲產品交付地端 Kubernetes 上的 LLM 推論服務，為 AI 模型部署建立各團隊、各模型的每日 GPU 成本報表，並曾建置涵蓋 60 條產線的工廠生產平台，每個作業日省下預估 63 人時的人工對帳工作。'
   },
   coreSkills: [
     { id: 'containers', title: '容器與編排', items: ['Kubernetes', 'Helm', 'Docker', 'Docker Compose'] },
@@ -33,9 +33,9 @@ export const RESUME_ZH_TW: ResumeContent = {
           summary: '涵蓋 Kubernetes、Helm、容器映像檔、可觀測性與部署自動化的 AI 基礎架構交付流程。',
           achievementGroups: [
             { category: '地端 AI 交付', items: ['在 **兩個月期限** 內，於地端 Kubernetes 上交付 LLM 與 embedding 推論服務，支援 Sovereign and Private Cloud（SPC，主權與私有雲）產品，讓政府應用情境能在客戶自主控管的基礎架構中進行自代管推論'], techStack: ['Kubernetes', 'Helm', 'vLLM'] },
-            { category: 'AI 服務管線', items: ['整合 Helm chart CI/CD，並將具版本的 OCI 製品發布至 JFrog Artifactory，讓下游模型服務部署具備可追溯的建置版本與拉取參照'], techStack: ['Helm', 'GitHub Actions', 'JFrog Artifactory', 'OCI artifacts'] },
-            { category: '可觀測性', items: ['開發以 Helm 為基礎的 vLLM 推論可觀測性與告警設計，將服務可用性、延遲劣化、GPU 故障與容量壓力訊號對應到依嚴重程度分級的升級路徑'], techStack: ['Prometheus', 'Alertmanager', 'Grafana', 'Helm', 'vLLM'] },
-            { category: 'GPU 成本與業務洞察', items: ['建置自動化的每日管線，結合叢集 GPU 使用量與 AWS 帳單，將依團隊與依模型區分的 GPU 成本發布至共用儀表板', '首度讓管理層與產品團隊能每日檢視 **39 個 AI 模型部署** 依團隊與模型區分的 GPU 支出，將 GPU 成本從一張共用的雲端帳單轉為各團隊自行負責的成本', '同時呈現各模型的 **每 1M tokens 成本** 與商用 LLM API 相同 tokens 的價格，協助自建或採購決策，看出哪些自代管模型划算、哪些直接購買更便宜', '將 GPU 使用量轉化為容量規劃訊號：作為 Savings Plan 規模評估依據的常駐 GPU 基準量、可整併的閒置容量，以及等待 GPU 而受阻的團隊'], techStack: ['Python', 'Kubernetes CronJob', 'Prometheus', 'AWS Cost Explorer', 'Amazon S3', 'Amazon Athena', 'Grafana', 'Terraform', 'Helm'] }
+            { category: 'AI基礎設施CICD管線建置', items: ['整合 Helm chart CI/CD，並將具版本的 OCI Artifact 發布至 JFrog Artifactory，讓下游模型服務部署具備可追溯的建置版本與拉取參照'], techStack: ['Helm', 'GitHub Actions', 'JFrog Artifactory', 'OCI artifacts'] },
+            { category: 'AI觀測站建置', items: ['開發以 Helm 為基礎的 vLLM 推論可觀測性與告警設計，將服務可用性、延遲劣化、GPU 故障與容量壓力訊號對應到依嚴重程度分級的升級路徑'], techStack: ['Prometheus', 'Alertmanager', 'Grafana', 'Helm', 'vLLM'] },
+            { category: 'GPU 成本報表ETL管線建置', items: ['建置每日自動執行的 ETL 管線，整合叢集 GPU 使用量與 AWS 帳單，產出各團隊、各模型的 GPU 成本報表並發布至共用儀表板', '將原本合併在單一雲端帳單的 GPU 費用拆分到各團隊與各模型，讓管理層與產品團隊清楚掌握 **AI 模型部署** 的實際支出', '並列各模型的 **每 1M tokens 成本** 與商用 LLM API 的同量報價，作為自建或外購的決策依據', '從 GPU 使用量整理出容量規劃依據：評估 Savings Plan 承諾額度所需的常駐用量、可整併的閒置資源，以及因 GPU 不足而排隊等待的團隊'], techStack: ['Python', 'Kubernetes CronJob', 'Prometheus', 'AWS Cost Explorer', 'Amazon S3', 'Amazon Athena', 'Grafana', 'Terraform', 'Helm'] }
           ]
         },
         {
