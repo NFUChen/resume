@@ -43,14 +43,14 @@ export const RESUME_ZH_TW: ResumeContent = {
           summary: '為正式環境的資安 SaaS 服務進行雲原生基礎架構自動化、提升部署可靠性，並持續改善日常維運。',
           glossary: [
             {
-              term: 'PoP 接入點',
+              term: 'PoP 網路節點',
               definition: '接入點（PoP，Point of Presence）就像網路訊息附近的轉運站。當你在公司以外的地方工作時，它會在你的裝置與公司內部的應用程式之間安全地傳遞訊息，再把回應帶回來。'
             }
           ],
           achievementGroups: [
-            { category: '可靠性工程', items: ['以 Azure Traffic Manager 端點健康監控與 Redis 協調機制取代過時的心跳檢查，將 [[PoP 接入點]] 故障偵測時間的觀測上限縮短 **約 70%**，從 **約 5 分鐘** 降至 **約 90 秒**；視探測時間點而定，偵測往往更快', '將 [[PoP 接入點]] 健康檢查與 IoT Hub 心跳傳遞解耦，消除因 IoT Hub 中斷而反覆觸發的一類誤報容錯移轉'], techStack: ['Azure Traffic Manager', 'Redis', 'Azure IoT Hub'] },
+            { category: '可靠性工程', items: ['以 Azure Traffic Manager 端點健康監控與 Redis 協調機制取代過時的心跳檢查，將 [[PoP 網路節點]] 故障偵測時間的觀測上限縮短 **約 70%**，從 **約 5 分鐘** 降至 **約 90 秒**；視探測時間點而定，偵測往往更快', '將 [[PoP 網路節點]] 健康檢查與 IoT Hub 心跳傳遞解耦，消除因 IoT Hub 中斷而反覆觸發的一類誤報容錯移轉'], techStack: ['Azure Traffic Manager', 'Redis', 'Azure IoT Hub'] },
             { category: '資安自動化', items: ['自動化每季的 API 金鑰與憑證輪替，涵蓋 AWS、Azure 與 Oracle Cloud，以可在 **1 分鐘內** 完成的流程取代原本 **約 4 小時** 的人工更新與驗證作業'], techStack: ['AWS', 'Microsoft Azure', 'Oracle Cloud Infrastructure'] },
-            { category: '基礎架構交付', items: ['主導泰國多可用區 [[PoP 接入點]] 從 staging 到正式環境的上線，以本地終結取代經新加坡的跨境路由，在客戶環境連線測試中將實測往返時間縮短 **逾 80%**'] }
+            { category: '基礎架構交付', items: ['主導泰國地區 [[PoP 網路節點]] 從 staging 到 production環境的上線，以本地路由取代經新加坡的跨境路由，在泰國區客戶環境連線測試中將實測往返時間縮短 **逾 80%**'] }
           ]
         }
       ]
